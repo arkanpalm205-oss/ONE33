@@ -12,24 +12,7 @@
     "body": {
      "frames": [
       {
-       "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
-      }
-     ],
-     "targetResolution": [
-      1280,
-      720
-     ]
-    },
-    "status": 422,
-    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\",0,\"imageAsset\"],\"msg\":\"Field required\",\"input\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"frames\",0,\"url\"],\"msg\":\"Extra inputs are not permitted\",\"input\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}]}"
-   }
-  },
-  {
-   "submit": {
-    "body": {
-     "frames": [
-      {
-       "image": {
+       "imageAsset": {
         "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
        }
       }
@@ -39,47 +22,14 @@
       720
      ]
     },
-    "status": 422,
-    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\",0,\"imageAsset\"],\"msg\":\"Field required\",\"input\":{\"image\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"frames\",0,\"image\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}}]}"
-   }
-  },
-  {
-   "submit": {
-    "body": {
-     "request": {
-      "frames": [
-       {
-        "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
-       }
-      ],
-      "targetResolution": [
-       1280,
-       720
-      ]
-     }
-    },
-    "status": 422,
-    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\"],\"msg\":\"Field required\",\"input\":{\"request\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"request\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}]}"
-   }
-  },
-  {
-   "submit": {
-    "body": {
-     "input": {
-      "frames": [
-       {
-        "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
-       }
-      ],
-      "targetResolution": [
-       1280,
-       720
-      ]
-     }
-    },
-    "status": 422,
-    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\"],\"msg\":\"Field required\",\"input\":{\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"input\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}]}"
+    "status": 201,
+    "response": "{\"id\":\"76adc213de224c368fd8df190659426a\",\"ownerId\":\"acct_5fec5f57ae7946feb4d9f19ffa4c8986\",\"metadata\":{\"task\":\"images2PosedRGBD\",\"@type\":\"type.worldlabs.ai/wlt.marble.v2.images2PosedRGBD.metadata\",\"state\":\"PENDING\",\"taskVersion\":\"v1\",\"surface\":\"DEVELOPER_API\"},\"done\":false,\"error\":null,\"expiresAtSecs\":null,\"createdAtSecs\":1796740758,\"response\":null,\"name\":\"accounts/acct_5fec5f57ae7946feb4d9f19ffa4c8986/projects/proj_104134e060a348f8abe48e29bb9ccd72/operations/76adc213de224c368fd8df190659426a\"}"
    }
   }
+ ],
+ "operation_id": "76adc213de224c368fd8df190659426a",
+ "last_poll": [
+  200,
+  "{\"id\":\"76adc213de224c368fd8df190659426a\",\"ownerId\":\"acct_5fec5f57ae7946feb4d9f19ffa4c8986\",\"metadata\":{\"@type\":\"type.worldlabs.ai/wlt.marble.v2.images2PosedRGBD.metadata\",\"state\":\"SUCCEEDED\",\"status\":\"SUCCEEDED\",\"surface\":\"DEVELOPER_API\",\"task\":\"images2PosedRGBD\",\"taskVersion\":\"v1\"},\"done\":true,\"error\":null,\"expiresAtSecs\":null,\"createdAtSecs\":1796740758,\"response\":{\"frames\":[{\"camera\":{\"extrinsics\":{\"coordinateSystem\":\"rub\",\"position\":[0.0,4.035522937774658,0.0],\"quaternion\":[0.012254577762588207,0.00008441646391861701,-0.006887884866359436,0.9999011827374689]},\"intrinsics\":{\"cx\":640.0,\"cy\":360.5,\"fx\":893.3741455078125,\"fy\":893.8981323242188,\"height\":720,\"width\":1280}},\"centroidWorld\":[-1.9930907487869263,0.0,-36.35035705566406],\"depth\":{\"confidenceAsset\":{\"assetId\":\"asset_c0896b946276cc9919934c9e7ab0c709\",\"url\":\"https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_c0896b946276cc9919934c9e7ab0c709?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261208%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261208T143929Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_c0896b946276cc9919934c9e7ab0c709.png%22&X-Goog-Signature=2e120ef9fb75864ed09dbde560e96e9cf52afb17116a8165cb62c9887a6b58219f1ce5401ea74f26f6d333de9836f8fc4afab9146f673cfe8d4caeeca4a75b688e1f142182d67124f1cda76fc2344dcd6318fbc7dad7d9ea1e344e161bd0274bdd0ee2b58a461f328d0518bb04623b797650bcbad02b41068be01514dc6797078bbabe6ba9827da14a1006c2fe7f6f5638878d62ec0ae591e6c2acc7c025dd6dc838471108c9bfc23c91ed6d3c3249ef733601136808958b8409eb435699b095a3be6ff41a9da99cfc194a9653a48497c75d9abfedb497c2a68f82a9cf92090b0812bbb8f0efe20344c6ed53e996bb36ef18186822568b5a4a318aa27a2bdd02\"},\"depthAsset\":{\"assetId\":\"asset_d56bc88386ee749b0769e6a560c27daf\",\"url\":\"https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_d56bc88386ee749b0769e6a560c27daf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261208%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261208T143929Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_d56bc88386ee749b0769e6a560c27daf.exr%22&X-Goog-Signature=92f18ee42bffe89e37d543a35b05eb9c98bf55712ed616f90d6e0735c794e8fc7c20e93cccec79c2ea731a8326d52bd5c2ba473b6618f8183d41331abcaf71ae3b5fe5b93b9ce032d72cb33c84dad34b955d74c8be0a733498310a03b05e11449010b4f505c978da8b2f57c85a3ce8b0336a80c24331613ea14ae631a4a2dcd02ac64e0c96c089ee84014a3054d3dd8c18c0da3e11dfdf9df0ecb322dca09913f31134a3522a1e33f839eb4cecc3b0a7614a023c1b8fa216067166dcc8ae019c317d8ecc2d490a2be40e7b2bb9756113dc105b1b90d61abf7ab3731bd56d890e7b99dd4c29168a5cfe052b0cce11def58aeb80d2ec5b1d0d37dff83be7c61033\"}},\"imageAsset\":{\"assetId\":\"asset_b2ac0a2c0abb392f4884cc6a1221d64b\",\"url\":\"https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_b2ac0a2c0abb392f4884cc6a1221d64b?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261208%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261208T143929Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_b2ac0a2c0abb392f4884cc6a1221d64b.jpg%22&X-Goog-Signature=04a1b5046a61d584348e6123ed8e02e5f0ef71c935a35d2880b5a0151a6191b2c029b8e75a0a92c9fae402453f7ed21f186c88e3276b2432b6d70e565e9ee465734f06deb74068fc5fdecf397b9dd68e435d85c28452f5e7a2b8a475c23f503aa13da68e6d6dc28dcd6ddeecac0c6fa85993de49ee295ca276a9e5a5d4542e95508b3cbb9a0b684baa3c7ccf45d1b366ab3b2b730a9104a230af4b4eaa6200d25a987d7fb0e60e04343ef7522225667d4ec8787b8717ef941dd62ead403ce0b1e5ac1f0c752a8342346cdafb01143ef2bec44f18045"
  ]
 }
