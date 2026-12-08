@@ -1,0 +1,431 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>ONE33 Coming Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<style>
+/* Single cinematic stage: picture or 3D fills the screen, story card sits low. Dark by design. */
+:root{--bg:#11140e;--fg:#f6f2e9;--soft:#d5d0c2;--card:rgba(17,20,14,.74);--line:rgba(246,242,233,.24);--accent:#e0ab72;--ink:#1d160d;color-scheme:dark;
+--serif:'Lora',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+html,body{height:100%}body{background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--sans);overflow:hidden}
+[dir=rtl] body{font-family:'IBM Plex Sans Arabic',sans-serif;--serif:'IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box}
+#stage{position:relative;height:100%;min-height:420px;overflow:hidden;touch-action:none;direction:ltr}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+#sky{transition:background 1.2s}
+#gl{cursor:grab}#photo{object-fit:cover;transition:opacity .9s;max-width:none}
+#photo.move{animation:drift 18s ease-out both}@keyframes drift{from{transform:scale(1.14) translateX(1.5%)}to{transform:scale(1.02)}}
+.leads{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(460px,100%)}.lead{padding:0;border-radius:14px;overflow:hidden;display:grid}.lead img{width:100%;height:150px;object-fit:cover}.lead span{padding:10px;font:500 17px var(--serif)}
+#vid{object-fit:cover;max-width:none;opacity:0;transition:opacity .9s;pointer-events:none}#photo.life{animation-name:drift2}@keyframes drift2{from{transform:scale(1.05)}to{transform:scale(1)}}
+@media(max-aspect-ratio:4/5){#photo.life,#vid.life{height:64%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
+#shade{pointer-events:none;background:linear-gradient(rgba(0,0,0,.45),transparent 18%,transparent 52%,rgba(8,10,6,.7))}
+button,.btn{font:500 14px/1.2 inherit;font-family:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 17px;cursor:pointer;text-decoration:none;display:inline-block}
+button.go,.btn.go{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.logo{font:400 22px var(--serif);margin-inline-end:auto}.logo b{font-weight:600}.top button{padding:7px 13px}
+#dots{position:absolute;top:60px;left:16px;right:16px;display:flex;gap:4px}#dots button{flex:1;height:16px;border:0;padding:0;background:linear-gradient(var(--line),var(--line)) center/100% 3px no-repeat;border-radius:0}
+#dots button.on{background-image:linear-gradient(var(--accent),var(--accent))}
+#card{position:absolute;bottom:0;left:0;right:0;max-height:64%;overflow-y:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));touch-action:pan-y}
+[dir=rtl] #card,[dir=rtl] #welcome{direction:rtl}
+.inner{max-width:640px;display:grid;gap:10px}
+.when{color:var(--accent);font-size:13px;font-weight:600}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.6)}h2{font-size:clamp(23px,4.4vw,38px);line-height:1.15}h1{font-size:clamp(36px,8vw,68px);line-height:1.05}
+p{margin:0;max-width:58ch;text-shadow:0 1px 8px rgba(0,0,0,.9)}.note{font-size:12px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{flex-wrap:nowrap;overflow-x:auto;padding:2px}.sw button{white-space:nowrap}
+#peek{position:absolute;left:16px;top:86px;padding:7px 13px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:7px;vertical-align:-1px}
+#mini{position:absolute;right:12px;top:86px;width:150px;background:#fff;border-radius:6px;padding:4px;opacity:.93;pointer-events:none}#mini img{width:100%;display:block}
+#you{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#c2562f;border:2px solid #fff}
+#you::after{content:"";position:absolute;left:2px;top:-8px;border:2px solid transparent;border-bottom:7px solid #c2562f;border-top:0}
+@media(max-width:620px){#mini{width:104px}}
+#pad{position:absolute;right:16px;bottom:24px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}#pad button{padding:0;height:48px;user-select:none;touch-action:none}
+#welcome{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:70px 16px 24px;overflow:auto;background:rgba(10,12,8,.55)}
+#welcome .inner{justify-items:center;margin:auto}#welcome .row{justify-content:center}
+input,textarea{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 13px;max-width:100%}
+textarea{width:100%}
+.steam{position:absolute;width:20px;height:90px;border-radius:50%;background:linear-gradient(transparent,rgba(255,255,255,.55),transparent);filter:blur(9px);opacity:0;pointer-events:none;animation:steam 3.6s infinite}
+@keyframes steam{20%{opacity:.7}100%{transform:translate(12px,-70px) scaleX(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){#photo.move,.steam{animation:none}}
+</style>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<div id="stage">
+<div class="layer" id="sky"></div>
+<canvas class="layer" id="gl" aria-label="3D view of the apartment. Drag to look around."></canvas>
+<img class="layer" id="photo" alt=""><video class="layer" id="vid" muted loop playsinline preload="auto"></video>
+<div class="layer" id="shade"></div>
+<div id="steam"></div>
+<div id="mini" hidden><img src="plan.webp" alt="Your position on the floor plan"><div id="you"></div></div>
+<div id="card"></div>
+<button id="peek" hidden></button>
+<div id="pad" hidden></div>
+<div id="welcome"></div>
+<div class="top"><div class="logo">ONE<b>33</b></div><button id="snd" aria-pressed="false"></button><button id="lang"></button></div>
+<div id="dots"></div>
+</div>
+<script>
+/* tiny WebGL renderer + apartment built from plan C-X2 (pixel coords of 2x plan, 121px = 1m) */
+const S=121,X=p=>(p-30)/S,Z=p=>(p-220)/S,H=3,GY=-6.4;
+let V=[],walls=[],mat=0;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function quad(a,b,c,d,n,col,uv){const u=uv||[[0,0],[1,0],[1,1],[0,1]];for(const i of[0,1,2,0,2,3]){const p=[a,b,c,d][i];V.push(...p,...n,...col,mat,...u[i])}}
+function box(x0,y0,z0,x1,y1,z1,c){c=hex(c);
+quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],c);quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],c);
+quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],c);quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],c);
+quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],c);quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],c)}
+/* plan-pixel box */
+const P=(a,b,c,d,y0,y1,col)=>box(X(a),y0,Z(b),X(c),y1,Z(d),col);
+/* rounded solid: cylinder / cone */
+function cyl(x,z,y0,y1,r0,r1,col,n=14){const c=hex(col);for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,m=(a+b)/2;
+const p=(t,r,y)=>[x+Math.cos(t)*r,y,z+Math.sin(t)*r];quad(p(b,r0,y0),p(a,r0,y0),p(a,r1,y1),p(b,r1,y1),[Math.cos(m),0,Math.sin(m)],c);
+quad([x,y1,z],p(b,r1,y1),p(a,r1,y1),[x,y1,z],[0,1,0],c)}}
+function ball(x,y,z,r,col,sy=1){const c=hex(col),n=9,m=6,p=(i,j)=>{const a=i/n*6.2832,b=j/m*3.1416-1.5708;return[Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)]};
+for(let i=0;i<n;i++)for(let j=0;j<m;j++){const q=[p(i+1,j),p(i,j),p(i,j+1),p(i+1,j+1)],w=q.map(v=>[x+v[0]*r,y+v[1]*r*sy,z+v[2]*r]),nn=p(i+.5,j+.5);quad(...w,nn,c)}}
+const C={wall:'#ddd6ca',cap:'#6d675e',wood:'#5b4130',oak:'#b9966d',linen:'#e4dccd',sand:'#b4a891',dark:'#2c2a27',stone:'#bdb5a8',white:'#f4f1ea',olive:'#6b6f3f'};
+function wall(a,b,c,d,col=C.wall){P(a,b,c,d,0,H,col);walls.push([X(a),Z(b),X(c),Z(d)])}
+function head(a,b,c,d){P(a,b,c,d,2.35,H,C.wall)}
+function glass(a,b,c,d,sill){if(sill){P(a,b,c,d,0,sill,C.wall)}head(a,b,c,d);walls.push([X(a),Z(b),X(c),Z(d)]);
+const h=(c-a)>(d-b),ym=sill||0;
+if(h){const m=(b+d)/2;for(const x of[a,(a+c)/2,c-5])P(x,m-3,x+5,m+3,ym,2.35,C.dark);P(a,m-3,c,m+3,ym,ym+.05,C.dark)}else{const m=(a+c)/2;for(const y of[b,(b+d)/2,d-5])P(m-3,y,m+3,y+5,ym,2.35,C.dark);P(m-3,b,m+3,d,ym,ym+.05,C.dark)}}
+function curtain(a,b,c,col){for(let x=a,i=0;x<c;x+=11,i++)P(x,b+(i%2)*6,x+11,b+10+(i%2)*6,.02,2.55,col)}
+function chair(px,py,col,dir){const x=X(px),z=Z(py);box(x-.23,.42,z-.23,x+.23,.5,z+.23,col);for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]])box(x+i*.2-.02,0,z+j*.2-.02,x+i*.2+.02,.42,z+j*.2+.02,C.dark);
+const[dx,dz]=dir;box(x+dx*.2-(dz?.23:.04),.5,z+dz*.2-(dx?.23:.04),x+dx*.2+(dz?.23:.04),.92,z+dz*.2+(dx?.23:.04),col)}
+function plant(px,py,s=1,y=0){const x=X(px),z=Z(py);cyl(x,z,y,y+.38*s,.13*s,.19*s,'#b8aa94');for(let i=0;i<9;i++){const a=i*2.4;ball(x+Math.cos(a)*.14*s,y+(.55+i*.09)*s,z+Math.sin(a)*.14*s,.14*s,i%2?'#4f6b38':'#678249',.6)}}
+function art(a,b,c,d,col){P(a,b,c,d,1.25,2.15,col)}
+function floor(a,b,c,d,col,m,y=0){mat=m;quad([X(a),y,Z(d)],[X(c),y,Z(d)],[X(c),y,Z(b)],[X(a),y,Z(b)],[0,1,0],hex(col));mat=0}
+function bed(a,b,c,d,headSide,col,throwCol){const w=headSide==='L';P(a,b,c,d,0,.28,C.wood);P(a+4,b+4,c-4,d-4,.28,.52,C.white);
+P(w?a+(c-a)*.38:a+2,b+2,w?c-2:c-(c-a)*.38,d-2,.5,.58,col);P(w?c-(c-a)*.28:a+(c-a)*.1,b,w?c-(c-a)*.12:a+(c-a)*.28,d,.55,.61,throwCol);
+P(w?a-6:c-8,b-8,w?a+8:c+6,d+8,0,1.15,throwCol);const px=w?a+18:c-62,m=(b+d)/2;P(px,b+14,px+44,m-8,.52,.68,C.white);P(px,m+8,px+44,d-14,.52,.68,C.white)}
+function lamp(px,py,y){mat=2;cyl(X(px),Z(py),y,y+.22,.13,.09,'#ffe2ad');mat=0;cyl(X(px),Z(py),y-.18,y,.02,.02,C.dark)}
+
+const KID={meadow:['#cfd8bd','#6f8456','#e9c46a'],sky:['#c6d9e4','#4f7f9d','#e8946a'],blossom:['#ecd3cc','#b86b73','#8aa88c'],sunny:['#f1dfae','#c9822f','#4f8a86']};
+const MST={sand:['#d8c8ad','#8a6a4c','#efe7d8'],olive:['#b9bea3','#57603c','#e8e3d2'],dusk:['#b6b9c0','#454c63','#e4e1dc'],clay:['#d9b9a3','#9a5b3f','#f0e4d8']};
+
+function buildHome(o){
+V=[];walls=[];mat=0;
+/* floors */
+floor(30,230,1900,1590,'#aaa196',5);
+floor(750,253,1190,743,'#caa77c',1,.004);floor(1205,253,1650,743,'#caa77c',1,.004);floor(1400,712,1885,1258,'#caa77c',1,.004);floor(1678,1272,1885,1575,'#caa77c',1,.004);
+/* ceiling, slab */
+P(22,220,1685,1185,H,H+.15,'#f3efe8');P(715,1185,1400,1418,H,H+.15,'#f3efe8');P(1400,710,1915,1600,H,H+.15,'#f3efe8');
+P(22,220,1685,1185,-.3,-.005,'#d8d2c6');P(715,1185,1400,1418,-.3,-.005,'#d8d2c6');P(1400,690,1915,1600,-.3,-.005,'#d8d2c6');
+/* shell */
+wall(22,220,198,253);glass(198,220,330,253,.0);wall(330,220,468,253);head(468,220,735,253);P(468,230,478,244,0,2.35,C.dark);P(478,226,540,232,0,2.35,'#59666a');P(478,226,540,232,.05,2.3,'#59666a');
+wall(735,220,1005,253);glass(1005,220,1140,253,.9);wall(1140,220,1412,253);glass(1412,220,1545,253,.9);wall(1545,220,1685,253);
+wall(22,220,50,1185);wall(22,1155,65,1182);head(65,1155,190,1182);wall(190,1155,750,1182);wall(148,253,183,295);
+wall(735,253,752,757);wall(750,743,995,757);head(995,743,1100,757);wall(1100,743,1218,757);head(1218,743,1325,757);wall(1325,743,1400,757);
+wall(1190,253,1205,743);wall(1650,220,1685,712);wall(1388,632,1400,743);
+wall(735,903,765,915);head(765,903,880,915);wall(880,903,1265,915);head(1265,903,1370,915);wall(1370,903,1400,915);
+wall(735,915,750,1182);wall(882,915,897,930);head(882,930,897,1038);wall(882,1038,897,1390);
+wall(750,1070,765,1083);head(765,1070,860,1083);wall(860,1070,882,1083);wall(1190,915,1205,1390);
+wall(1205,1070,1275,1083);head(1275,1070,1370,1083);wall(1370,1070,1388,1083);
+wall(1386,743,1400,770);head(1386,770,1400,880);wall(1386,880,1400,1390);
+wall(715,1390,985,1418);glass(985,1390,1115,1418,1.15);wall(1115,1390,1400,1418);wall(715,1182,750,1390);
+wall(1685,690,1712,718);head(1712,690,1843,718);wall(1843,690,1885,718);
+wall(1883,690,1915,845);glass(1883,845,1915,1110,.7);wall(1883,1110,1915,1600);
+wall(1400,1258,1690,1272);head(1690,1258,1785,1272);wall(1785,1258,1885,1272);
+wall(1662,1272,1678,1375);head(1662,1375,1678,1450);wall(1662,1450,1678,1575);wall(1415,1575,1885,1600);wall(1400,1390,1430,1575);
+/* entry door */
+P(60,1040,68,1155,0,2.3,C.wood);
+/* reception */
+floor(197,347,598,740,'#ddd5c6',0,.012);
+P(150,420,255,712,.1,.42,C.linen);P(150,420,182,712,.42,.88,C.linen);P(150,420,255,440,.42,.62,C.linen);P(150,692,255,712,.42,.62,C.linen);
+for(const y of[450,535,620])P(184,y,253,y+78,.42,.55,'#eee8dc');P(190,455,215,510,.55,.85,C.olive);P(190,630,215,685,.55,.85,'#a77752');
+P(290,305,435,405,.1,.42,C.linen);P(290,305,435,330,.42,.85,C.linen);P(290,305,308,405,.42,.62,C.linen);P(417,305,435,405,.42,.62,C.linen);
+for(const a of[335,455]){P(a,678,a+105,783,.12,.44,C.sand);P(a,758,a+105,783,.44,.85,C.sand);P(a,678,a+16,783,.44,.62,C.sand);P(a+89,678,a+105,783,.44,.62,C.sand)}
+P(355,490,440,605,0,.36,'#efebe4');P(312,470,372,565,0,.2,'#b79d7c');for(let y=474;y<562;y+=12)P(316,y,368,y+4,.2,.23,'#7d6648');cyl(X(390),Z(520),.36,.56,.05,.07,'#d9d3c5');ball(X(390),.68,Z(520),.1,'#6d8650');
+P(690,450,735,675,.1,.5,C.wood);mat=2;P(727,480,735,650,1.0,1.75,'#10131a');mat=0;P(733,430,736,700,.5,2.7,'#cdbfa9');
+art(50,470,56,650,'#8d9b76');curtain(52,255,200,'#b7a690');curtain(668,255,733,'#b7a690');plant(700,300,1.3);plant(90,330,1.1);
+/* dining */
+floor(332,827,655,1022,'#d8cfbe',0,.012);P(360,858,630,992,.72,.77,'#efece6');for(const x of[420,575])for(const y of[890,960]){cyl(X(x),Z(y),0,.7,.13,.13,'#3b3631');cyl(X(x),Z(y),.7,.72,.15,.15,'#a98557')}
+for(const x of[450,540]){chair(x,848,C.sand,[0,-1]);chair(x,1002,C.sand,[0,1])}chair(350,925,C.sand,[-1,0]);chair(640,925,C.sand,[1,0]);
+mat=2;P(405,919,585,931,2.0,2.07,'#fff3dc');mat=0;P(430,923,432,927,2.07,H,C.dark);P(558,923,560,927,2.07,H,C.dark)
+P(245,1085,735,1155,.12,.8,'#c2b6a2');for(let x=250;x<732;x+=12)P(x,1081,x+4,1085,.16,.76,'#a99d89');P(726,935,738,1070,0,2.75,C.wood);for(let y=960;y<1060;y+=34)P(722,945,726,1062,y/40,y/40+.04,'#4a3426');art(330,1150,520,1155,'#9aa58a');plant(700,1100,.5,.8);
+mat=2;for(const[x,y]of[[250,420],[420,420],[590,420],[250,640],[420,640],[590,640],[360,900],[520,900],[200,950],[1480,980],[1480,1160],[1660,1070],[1250,820],[950,820]])P(x,y,x+14,y+14,H-.03,H,'#fff1d6');mat=0;
+/* kitchen */
+for(const r of[[898,1065,968,1390],[1118,1015,1190,1390],[968,1315,1118,1390]]){P(...r,0,.86,C.wood);P(...r,.86,.92,'#d6d0c6')}
+P(1098,915,1190,1015,0,2.2,'#3b3a38');P(898,1065,940,1390,1.5,2.4,'#e6dfd1');P(1150,1015,1190,1390,1.5,2.4,'#e6dfd1');
+P(1130,1110,1180,1170,.92,.94,C.dark);P(995,1325,1045,1380,.9,.935,'#8d9396');P(1055,1325,1100,1380,.9,.935,'#8d9396');cyl(X(925),Z(1150),.92,1.18,.07,.06,'#c9a06a');ball(X(925),.99,Z(1230),.09,'#d98b2b');plant(1155,1340,.35,.92);
+/* bathrooms */
+for(const[a,b,c,d]of[[838,1190,882,1270],[1205,1105,1260,1180],[1450,1515,1590,1575]])P(a,b,c,d,.6,.86,'#d6d0c6');
+for(const[x,y]of[[815,1350],[1250,1250],[1455,1450]]){cyl(X(x),Z(y),0,.42,.16,.2,C.white);}
+P(1210,1305,1385,1385,0,.55,C.white);P(1445,1272,1655,1355,0,.55,C.white);
+/* dressing */
+P(1810,1272,1883,1575,0,2.4,C.oak);P(1678,1505,1810,1575,0,2.4,C.oak);
+/* kids' room */
+const k=KID[o.kid];
+P(752,254,756,742,0,H,k[0]);floor(895,260,1065,640,k[0],0,.012);
+for(const[a,b]of[[295,410],[482,598]]){bed(775,a,1008,b,'L',k[1],k[2]);}
+P(775,415,850,478,0,.5,C.white);lamp(812,446,.72);
+P(1115,255,1190,743,0,2.5,'#ece6da');for(const y of[330,440,550,650])P(1112,y,1116,y+30,1.0,1.25,k[1]);
+P(1060,350,1115,470,.68,.73,C.oak);chair(1040,405,k[2],[-1,0]);
+for(const[y,z,s]of[[300,1.9,.11],[360,2.3,.07],[440,2.0,.15],[520,2.35,.09],[590,1.85,.12]])ball(X(762),z,Z(y),s,k[2],1);
+for(let i=0;i<3;i++)P(850+i*30,690,874+i*30,714,0,.24,[k[1],k[2],'#d9d3c5'][i]);ball(X(960),.13,Z(660),.13,k[1]);
+cyl(X(1090),Z(670),0,.5,.16,.16,'#b98e5f');ball(X(1090),.68,Z(670),.19,'#c79a69');ball(X(1090),.93,Z(670),.13,'#c79a69');ball(X(1075),1.05,Z(670),.05,'#c79a69');ball(X(1105),1.05,Z(670),.05,'#c79a69');
+curtain(960,256,1008,k[1]);curtain(1138,256,1180,k[1]);
+mat=4;{const x=X(754)+.05,u=[[0,1],[1,1],[1,0],[0,0]];quad([x,1.25,Z(560)],[x,1.25,Z(330)],[x,1.72,Z(330)],[x,1.72,Z(560)],[1,0,0],[1,1,1],u)}mat=0;
+/* second bedroom */
+P(1205,253,1277,620,0,2.5,'#e6ded0');bed(1365,310,1640,535,'R','#cfc4ae',C.olive);P(1590,255,1645,305,0,.5,C.wood);P(1590,540,1645,598,0,.5,C.wood);P(1400,650,1650,705,0,.75,C.oak);curtain(1370,256,1415,'#b7a690');
+/* master */
+const m=MST[o.master];
+P(1400,912,1404,1256,0,H,m[0]);for(let y=930;y<1240;y+=52)P(1403,y,1407,y+5,0,H,m[1]);
+floor(1545,910,1760,1245,m[2],0,.012);bed(1410,960,1680,1190,'L',m[2],m[1]);
+for(const y of[932,1220]){cyl(X(1438),Z(y),0,.46,.2,.2,'#2d2926');lamp(1438,y,.8)}P(1700,990,1765,1160,.1,.44,'#efe8dc');P(1708,1000,1757,1150,0,.1,C.dark);for(const y of[1004,1130])P(1403,y,1409,y+14,.1,2.4,'#8a6a47');
+P(1830,980,1883,1130,.1,.7,C.wood);plant(1845,1200,1.5);
+for(const x of[1560,1672]){cyl(X(x),Z(772),.1,.45,.28,.31,m[0]);ball(X(x),.62,Z(745),.22,m[0],1)}cyl(X(1616),Z(790),0,.5,.04,.16,C.dark);
+curtain(1857,718,1880,m[0]);for(let y=820;y<860;y+=12)P(1866,y,1880,y+10,.02,2.55,m[0]);for(let y=1100;y<1150;y+=12)P(1866,y,1880,y+10,.02,2.55,m[0]);
+/* terraces */
+for(const[a,b,c,d]of[[163,35,805,220],[1688,445,1880,690]]){floor(a,b,c,d,'#9c7a58',1,.002);P(a,b,c,d,-.3,-.01,'#e8e4da');P(a,b,c,b+5,1.02,1.08,C.dark);P(a,b,a+5,d,1.02,1.08,C.dark);P(c-5,b,c,d,1.02,1.08,C.dark);
+for(let x=a;x<c;x+=17)P(x,b+1,x+2,b+3,0,1.02,C.dark);for(let y=b;y<d;y+=17){P(a+1,y,a+3,y+2,0,1.02,C.dark);P(c-3,y,c-1,y+2,0,1.02,C.dark)}}
+/* coffee for two */
+cyl(X(520),Z(88),.68,.72,.36,.36,'#e7e1d5');cyl(X(520),Z(88),0,.68,.04,.04,C.dark);
+for(const[x,y]of[[500,100],[545,92]]){cyl(X(x),Z(y),.72,.73,.075,.08,C.white);cyl(X(x),Z(y),.73,.81,.04,.048,C.white);cyl(X(x),Z(y),.806,.812,.04,.04,'#4a2c18')}
+ball(X(522),.75,Z(70),.05,'#c98d3f',.6);cyl(X(488),Z(68),.72,.86,.025,.035,'#7d9a8c');ball(X(488),.9,Z(68),.045,'#e5a0a0');
+chair(420,105,C.sand,[-1,0]);chair(630,105,C.sand,[1,0]);plant(195,70,1.2);plant(775,70,1.4);
+world();
+return new Float32Array(V);
+}
+function tree(x,z,s){cyl(x,z,GY,GY+2.6*s,.16*s,.1*s,'#7a6248',7);for(const[a,b,c,r]of[[0,3.4,0,1.35],[.9,2.9,.3,.95],[-.8,3,-.4,1],[.1,4.3,.1,.85]])ball(x+a*s,GY+b*s,z+c*s,r*s,r>1?'#557a3c':'#6d9148',.85)}
+function palm(x,z){cyl(x,z,GY,GY+7,.22,.14,'#8a7157',7);for(let i=0;i<8;i++){const a=i*.785;for(let j=1;j<5;j++)ball(x+Math.cos(a)*j*.55,GY+7.1+.35*j-.12*j*j,z+Math.sin(a)*j*.55,.42,'#52753a',.25)}}
+function block(x,z,w,d){const y=GY;box(x,y,z,x+w,y+3.2,z+d,'#55534f');box(x,y+3.2,z,x+w,y+16,z+d,'#ddd8cd');box(x+w*.3,y+16,z+d*.2,x+w*.6,y+17.6,z+d*.7,'#6a6864');
+for(let f=1;f<=5;f++)box(x-.12,y+f*3.2-.14,z-.12,x+w+.12,y+f*3.2+.1,z+d+.12,'#f6f3ec');
+for(let f=0;f<5;f++){for(let i=1.2,n=0;i<w-1.6;i+=2.9,n++){box(x+i,y+f*3.2+.5,z+d,x+i+1.4,y+f*3.2+2.7,z+d+.06,'#3d4a52');if(f&&(n+f)%2===0){box(x+i-.4,y+f*3.2,z+d,x+i+2,y+f*3.2+.14,z+d+1.1,'#f2efe8');box(x+i-.4,y+f*3.2+1.0,z+d+1.05,x+i+2,y+f*3.2+1.07,z+d+1.1,'#34332f');for(let q=-.4;q<2;q+=.3)box(x+i+q,y+f*3.2,z+d+1.06,x+i+q+.03,y+f*3.2+1,z+d+1.09,'#34332f')}}
+for(let i=1.5;i<d-1.6;i+=3.4){box(x+w,y+f*3.2+.6,z+i,x+w+.06,y+f*3.2+2.6,z+i+1.2,'#3d4a52');box(x-.06,y+f*3.2+.6,z+i,x,y+f*3.2+2.6,z+i+1.2,'#3d4a52')}}}
+function world(){mat=3;
+box(-120,GY-1,-150,130,GY,100,'#7f9e56');
+/* winding promenade with red track */
+for(let i=-60;i<70;i+=1.1){const z=-17+Math.sin(i/11)*5;box(i,GY,z,i+1.3,GY+.04,z+2.4,'#d9d2c4');box(i,GY,z+2.4,i+1.3,GY+.05,z+3.6,'#b56a52')}
+/* pool */
+box(8,GY,-36,27,GY+.12,-24,'#e3dccd');box(9,GY,-35,26,GY+.14,-25,'#4fa7b8');for(let i=0;i<5;i++)box(10+i*3.4,GY,-23.6,11+i*3.4,GY+.45,-21.8,'#efe9dc');
+/* playground */
+box(-17,GY,-31,-5,GY+.06,-22,'#d8bd8c');box(-14,GY,-28,-11.5,GY+1.5,-25.5,'#c08a54');cyl(-12.75,-26.75,GY+2.4,GY+3.4,1.9,0,'#b9583f',4);for(const[a,b]of[[-14,-28],[-11.6,-28],[-14,-25.6],[-11.6,-25.6]])box(a,GY+1.5,b,a+.1,GY+2.5,b+.1,'#8a603c');
+for(let i=0;i<10;i++)box(-11.5+i*.3,GY+1.4-i*.14,-27.3,-11.2+i*.3,GY+1.5-i*.14,-26.3,'#e9c46a');
+/* people */
+for(const[x,z,h,c]of[[-9,-24,1.1,'#d9644a'],[-15,-23.5,1,'#3f6f9e'],[-6.5,-27,1.7,'#e8e2d4'],[3,-14,1.7,'#46562b'],[3.7,-14.2,1.62,'#c98d6a']]){cyl(x,z,GY,GY+h*.45,.1,.13,'#3b4050',7);cyl(x,z,GY+h*.45,GY+h*.8,.2,.15,c,8);ball(x,GY+h*.9,z,h*.1,'#c99a76')}
+block(-40,-52,19,11);block(-14,-60,18,11);block(11,-55,20,11);block(37,-42,15,12);block(-52,-24,12,16);block(-30,-92,22,11);block(6,-95,24,11);block(40,-82,18,11);
+for(let i=0;i<70;i++){const a=Math.sin(i*91.7)*43758.5,b=Math.sin(i*12.9)*24634.6,x=(a-Math.floor(a))*100-50,z=-7-(b-Math.floor(b))*62;
+if((x>6&&x<29&&z>-38&&z<-20)||(x>-18&&x<-4&&z>-32&&z<-21)||Math.abs(z+15-Math.sin(x/11)*5)<4||(z<-40&&((x>-42&&x<-19)||(x>-16&&x<6)||(x>9&&x<33))))continue;
+i%9?tree(x,z,.65+(i%4)*.13):palm(x,z)}
+for(const[x,z]of[[26,-14],[30,-19],[-24,-14],[4,-38],[-2,-33]])palm(x,z);
+for(const[x,z]of[[26,6],[-22,8],[31,24],[-17,28],[5,30]])tree(x,z,1.1);mat=0}
+
+/* ---------- renderer ---------- */
+function Renderer(cv){const gl=cv.getContext('webgl',{antialias:true});if(!gl)return null;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(35633,v));gl.attachShader(p,sh(35632,f));['p','n','c','m','t'].forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);return p};
+const main=prog(`attribute vec3 p,n,c;attribute float m;attribute vec2 t;uniform mat4 vp,lp;varying vec3 P,N,C;varying float M;varying vec2 T;varying vec4 L;
+void main(){P=p;N=n;C=c;M=m;T=t;L=lp*vec4(p,1.);gl_Position=vp*vec4(p,1.);}`,
+`precision highp float;varying vec3 P,N,C;varying float M;varying vec2 T;varying vec4 L;uniform vec3 eye,sunD,sunC,amb,fogC;uniform float lamps;uniform sampler2D sm,sign;
+float unpack(vec4 v){return dot(v,vec4(1.,1./255.,1./65025.,1./16581375.));}
+float h(vec2 a){return fract(sin(dot(a,vec2(12.9898,78.233)))*43758.5453);}
+vec3 point(vec3 q,vec3 n,float r){vec3 d=q-P;float l=length(d);return vec3(1.,.74,.45)*max(dot(n,d/l)*.7+.3,0.)*pow(max(1.-l/r,0.),2.);}
+void main(){vec3 n=normalize(N),c=C;
+if(M>.5&&M<1.5){float row=floor(P.x/.18);float seg=floor((P.z+h(vec2(row,1.))*2.)/1.3);c*=.88+.2*h(vec2(row,seg));c*=1.-.18*step(.965,fract(P.x/.18));}
+if(M>4.5){vec2 g=fract(P.xz/.9);c*=.96+.05*h(floor(P.xz/.9));c*=1.-.07*max(step(.99,g.x),step(.99,g.y));vec2 q2=floor(P.xz/.9);float vn=sin((P.x*1.7-P.z*.9)*5.+h(q2)*40.+sin(P.z*3.)*2.)*.5+.5;c*=1.-.09*smoothstep(.93,1.,vn)+.03*h(q2);}
+if(M>3.5&&M<4.5){c=texture2D(sign,T).rgb;}
+if(M>1.5&&M<2.5){gl_FragColor=vec4(C.r<.2?C+vec3(.03):mix(C*.8,C*1.25,lamps),1.);return;}
+bool out3=M>2.5&&M<3.5;
+vec3 q=L.xyz/L.w*.5+.5;float lit=1.;
+if(!out3&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){lit=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)lit+=step(q.z-.0025,unpack(texture2D(sm,q.xy+vec2(i,j)/1400.)))/9.;}
+float d=max(dot(n,sunD),0.);
+vec3 light=amb*(.78+.22*n.y+.1*n.x+.05*n.z)+sunC*d*lit;
+if(out3){light=amb*(.72+.28*n.y)+sunC*d*.9;}
+else{
+ if(P.y<2.99&&P.y>-.01)light*=.8+.2*smoothstep(0.,.7,P.y)-.07*smoothstep(2.4,3.,P.y);
+ vec3 l=point(vec3(3.2,2.6,2.4),n,5.)+point(vec3(4.,2.3,5.9),n,4.)+point(vec3(8.3,2.6,7.8),n,3.5)+point(vec3(7.8,2.4,2.2),n,3.6)+point(vec3(12.,2.4,6.4),n,4.4)+point(vec3(11.6,2.6,2.),n,3.5);
+ light+=l*lamps;}
+vec3 col=c*light;
+if(out3){float f=smoothstep(25.,150.,length(P-eye));col=mix(col,fogC,f);}
+gl_FragColor=vec4(pow(col,vec3(.95)),1.);}`);
+const depth=prog(`attribute vec3 p;uniform mat4 lp;varying float z;void main(){gl_Position=lp*vec4(p,1.);z=gl_Position.z*.5+.5;}`,
+`precision highp float;varying float z;void main(){vec4 e=fract(z*vec4(1.,255.,65025.,16581375.));e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}`);
+const buf=gl.createBuffer();let count=0,shadowDirty=true,lastSun='';
+const tex=(unit)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(3553,t);gl.texParameteri(3553,10241,9729);gl.texParameteri(3553,10240,9729);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);return t};
+const SM=1536,smt=tex(0);gl.texImage2D(3553,0,6408,SM,SM,0,6408,5121,null);gl.texParameteri(3553,10241,9728);gl.texParameteri(3553,10240,9728);
+const fb=gl.createFramebuffer();gl.bindFramebuffer(36160,fb);gl.framebufferTexture2D(36160,36064,3553,smt,0);const rb=gl.createRenderbuffer();gl.bindRenderbuffer(36161,rb);gl.renderbufferStorage(36161,33189,SM,SM);gl.framebufferRenderbuffer(36160,36096,36161,rb);gl.bindFramebuffer(36160,null);
+const signT=tex(1);
+const mul=(a,b)=>{const r=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[i*4+j]+=a[k*4+j]*b[i*4+k];return r};
+const look=(e,d)=>{const l=Math.hypot(...d),f=d.map(v=>v/l);let s=[-f[2],0,f[0]];const sl=Math.hypot(...s)||1;s=s.map(v=>v/sl);const u=[s[1]*f[2]-s[2]*f[1],s[2]*f[0]-s[0]*f[2],s[0]*f[1]-s[1]*f[0]],D=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+return new Float32Array([s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,-D(s,e),-D(u,e),D(f,e),1])};
+const attrs=()=>{gl.bindBuffer(34962,buf);[[3,0],[3,12],[3,24],[1,36],[2,40]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,5126,false,48,o)})};
+const U=(p,n)=>gl.getUniformLocation(p,n);
+return{
+load(v){gl.bindBuffer(34962,buf);gl.bufferData(34962,v,35044);count=v.length/12;shadowDirty=true},
+sign(c){gl.activeTexture(33985);gl.bindTexture(3553,signT);gl.texImage2D(3553,0,6408,6408,5121,c)},
+draw(cam,L){const dpr=Math.min(devicePixelRatio||1,1.75),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+const sl=Math.hypot(...L.sunD),sd=L.sunD.map(v=>v/sl),ctr=[8,1,5.5],o=new Float32Array([1/11,0,0,0,0,1/11,0,0,0,0,-1/30,0,0,0,-1.5,1]),lp=mul(o,look(ctr.map((v,i)=>v+sd[i]*45),sd.map(v=>-v)));
+gl.enable(2929);attrs();
+if(shadowDirty||lastSun!==sd.join()){gl.bindFramebuffer(36160,fb);gl.viewport(0,0,SM,SM);gl.clearColor(1,1,1,1);gl.clear(16640);gl.useProgram(depth);gl.uniformMatrix4fv(U(depth,'lp'),false,lp);gl.drawArrays(4,0,count);shadowDirty=false;lastSun=sd.join();gl.bindFramebuffer(36160,null)}
+gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(16640);gl.useProgram(main);
+const asp=w/h,fov=asp<1?1.35:1.02,f=1/Math.tan(fov/2),n=.06,far=400,pr=new Float32Array([f/asp,0,0,0,0,f,0,0,0,-(asp<1?.34:.24),(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0]);
+const dir=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.cos(cam.pitch)],e=[cam.x,cam.y,cam.z];
+gl.uniformMatrix4fv(U(main,'vp'),false,mul(pr,look(e,dir)));gl.uniformMatrix4fv(U(main,'lp'),false,lp);
+gl.uniform3fv(U(main,'eye'),e);gl.uniform3fv(U(main,'sunD'),sd);gl.uniform3fv(U(main,'sunC'),L.sunC);gl.uniform3fv(U(main,'amb'),L.amb);gl.uniform3fv(U(main,'fogC'),L.fog);gl.uniform1f(U(main,'lamps'),L.lamps);
+gl.uniform1i(U(main,'sm'),0);gl.uniform1i(U(main,'sign'),1);gl.activeTexture(33984);gl.bindTexture(3553,smt);gl.activeTexture(33985);gl.bindTexture(3553,signT);
+attrs();gl.drawArrays(4,0,count)}}}
+
+const $=s=>document.querySelector(s);let hide=false,ar=false,step=-1,styled=false,walk=false,beat=0;
+const T=a=>a[ar?1:0];
+const me={you:'',partner:'',kid:''},opt={kid:'meadow',master:'sand'};
+const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
+const B=(label,fn,cls='',pressed)=>{const b=el('button',{type:'button',className:cls},label);b.onclick=fn;if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);return b};
+const R=Renderer($('#gl'));
+const cam={x:X(127),y:1.6,z:Z(1135),yaw:0,pitch:-.06};
+const LIGHT={
+morning:{sunD:[.45,.55,-.7],sunC:[.62,.5,.34],amb:[.74,.72,.7],lamps:.12,fog:[.84,.86,.86],sky:'linear-gradient(#8fb9dc,#e9ddc8 52%,#cfd6c8)'},
+day:{sunD:[.3,.85,-.45],sunC:[.5,.48,.42],amb:[.76,.76,.75],lamps:.05,fog:[.77,.85,.9],sky:'linear-gradient(#6ea3d4,#cfe0ea 52%,#c5d3c4)'},
+evening:{sunD:[-.75,.28,-.5],sunC:[.5,.27,.14],amb:[.62,.56,.55],lamps:.85,fog:[.55,.43,.46],sky:'linear-gradient(#2d3560,#d08a73 52%,#6d6670)'},
+night:{sunD:[-.3,.6,-.6],sunC:[.04,.06,.12],amb:[.2,.22,.32],lamps:.8,fog:[.08,.1,.18],sky:'linear-gradient(#070b1c,#27304f 55%,#1b2033)'}};
+let L={...LIGHT.morning},target=LIGHT.morning,time='morning';
+function setTime(t){time=t;target=LIGHT[t];$('#sky').style.background=target.sky;L.sunD=target.sunD}
+function rebuild(){if(!R)return;R.load(buildHome(opt));sign()}
+function sign(){if(!R)return;const c=el('canvas',{width:512,height:128}),g=c.getContext('2d');g.fillStyle=KID[opt.kid][0];g.fillRect(0,0,512,128);g.fillStyle=KID[opt.kid][1];g.textAlign='center';g.textBaseline='middle';
+const s=me.kid?(ar?'غرفة '+me.kid:me.kid+'’s room'):(ar?'عالمي الصغير':'My little world');let f=70;do{g.font=`500 ${f}px Lora, Georgia, serif`;f-=4}while(g.measureText(s).width>480&&f>20);g.fillText(s,256,66);R.sign(c)}
+/* camera travel */
+let path=null;
+function travel(pts,look,y=1.6){walk=false;const from=[cam.x,cam.z],way=[from,...pts.map(p=>[X(p[0]),Z(p[1])])],len=[0];for(let i=1;i<way.length;i++)len.push(len[i-1]+Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1]));
+const total=len[len.length-1],end=way[way.length-1];const yaw=Math.atan2(X(look[0])-end[0],-(Z(look[1])-end[1]));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+path={way,len,total,t0:performance.now(),dur:still?1:Math.max(1400,total*620),yaw,pitch:look[2]??-.17,y,y0:cam.y}}
+const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
+/* spots in plan pixels; routes run via the doors so the camera never crosses a wall */
+const ROUTE={door:[[127,1130]],hall:[[250,960],[300,830]],living:[[640,800]],kitchen:[[815,830],[815,975],[915,985],[1010,975]],kids:[[1047,830],[1047,715],[1010,665]],master:[[1330,828],[1450,828],[1755,865]],terrace:[[600,300],[600,215],[548,212]]};
+const HUB={door:[[300,860]],hall:[[420,805]],living:[[680,820]],kitchen:[[915,985],[815,975],[815,830]],kids:[[1047,715],[1047,830]],master:[[1450,828],[1330,828]],terrace:[[600,300],[600,800]]};
+let spot='door';
+function goSpot(name,look,y){const via=spot===name?[]:HUB[spot]||[];let pts=[...via,...ROUTE[name]];if(spot===name)pts=[ROUTE[name].at(-1)];spot=name;travel(pts,look,y)}
+const BASE=[
+{id:'arrive',when:['5:30 pm, the first day','٥:٣٠ مساءً، أول يوم'],photos:[
+['typed',['You turn in under the trees.','تدخل بين الأشجار.'],['Low-rise buildings, pocket gardens and native planting. This is your street now.','مبانٍ منخفضة وحدائق صغيرة ونباتات محلية. هذا شارعك الآن.']],
+['entrance',['Your car stays underground.','سيارتك تبقى تحت الأرض.'],['Park below, take the lift up, and leave the traffic behind. Each building has a double entrance.','اركن بالأسفل واصعد بالمصعد. ولكل مبنى مدخلان.']]],next:['Open your front door','افتح باب منزلك']},
+{id:'door',when:['Home','المنزل'],spot:'hall',look:[560,330,-.14],time:'evening',mood:'ref_dining',title:()=>[`Welcome home${me.you?', '+me.you:''}.`,`أهلًا بك في منزلك${me.you?' يا '+me.you:''}.`],text:['Drag the picture to look around. Reception and dining open into one wide room, with the terrace beyond.','اسحب الصورة لتنظر حولك. الريسبشن والسفرة في مساحة واحدة واسعة تطل على التراس.'],next:['Sit with the family','اجلس مع العائلة']},
+{id:'living',when:['The heart of the home','قلب المنزل'],spot:'living',look:[230,390,-.24],time:'day',mood:'ref_recd',title:['Everyone ends up here.','الكل يجتمع هنا.'],text:['A 5.6 × 5.0 m reception. Room for the long sofa, the floor games and the guests who stay late.','ريسبشن ٥٫٦ × ٥ م. مساحة للأريكة الكبيرة وألعاب الأطفال وسهرات الضيوف.'],next:['Into the kitchen','إلى المطبخ']},
+{id:'kitchen',when:['7:00 pm','٧:٠٠ مساءً'],spot:'kitchen',look:[1060,1330,-.2],time:'evening',mood:'ref_kitchen',title:['Someone is making dinner.','أحدهم يُعد العشاء.'],text:['A closed kitchen, 2.4 × 3.9 m, with counters on three sides and its own window.','مطبخ مغلق ٢٫٤ × ٣٫٩ م، بأسطح عمل من ثلاث جهات ونافذة خاصة.'],next:['See the children’s room','شاهد غرفة الأطفال']},
+{id:'kids',when:['8:30 pm, bedtime','٨:٣٠ مساءً، وقت النوم'],spot:'kids',look:[780,420,-.17],time:'day',title:()=>me.kid?[`This is ${me.kid}’s corner of the world.`,`هذا عالم ${me.kid} الصغير.`]:['Their corner of the world.','عالمهم الصغير.'],text:['Two beds, a desk by the window and a full wall of wardrobes in 3.65 × 4.0 m. Choose their colours, then switch off the big light.','سريران ومكتب بجوار النافذة ودولاب بطول الحائط في ٣٫٦٥ × ٤ م. اختر الألوان ثم أطفئ النور.'],style:'kid',next:['Now, your room','والآن غرفتك']},
+{id:'master',when:['10:00 pm','١٠:٠٠ مساءً'],spot:'master',look:[1480,1110,-.27],time:'evening',mood:'ref_bed',title:['The door closes. This part is yours.','يُغلق الباب. هذا وقتكما.'],text:['A 3.95 × 4.4 m master bedroom with its own dressing room, bathroom and small terrace. Make it yours.','غرفة نوم رئيسية ٣٫٩٥ × ٤٫٤ م بغرفة ملابس وحمام وتراس صغير. اجعلها على ذوقك.'],style:'master',next:['Sleep. Wake up to coffee','نم، واستيقظ على القهوة']},
+{id:'coffee',when:['7:15 am, Friday','٧:١٥ صباح الجمعة'],spot:'terrace',look:[500,-420,-.3],y:1.55,time:'morning',mood:'ref_terrace',title:()=>me.partner?[`Two cups. You and ${me.partner}.`,`فنجانان. أنت و${me.partner}.`]:['Two cups. No rush.','فنجانان. بلا استعجال.'],text:['Your 5.2 m terrace looks over trees, paths and low rooftops, with sky above them. Drag to look around.','تراسك بطول ٥٫٢ م يطل على الأشجار والممرات والمباني المنخفضة والسماء.'],next:['The kids want to go out','الأطفال يريدون الخروج']},
+{id:'outside',when:['10:00 am','١٠:٠٠ صباحًا'],photos:[
+['play',['“Can we go to the playground?”','«ممكن نروح الملاهي؟»'],['A kids’ playground designed with safety in mind, with slides, swings and seats where parents gather.','منطقة ألعاب مصممة مع مراعاة الأمان، بزحاليق وأراجيح وجلسات للأهل.']],
+['bike',['They take the bikes.','يأخذون الدراجات.'],['A 4 km biking network winds through greenery and water, connecting the community.','شبكة دراجات بطول ٤ كم وسط الخضرة والمياه تربط المجتمع.']],
+['park',['You walk behind them.','وتمشيان خلفهم.'],['A 1.2 km green promenade. Parking is underground, so the ground level is given to people and planting.','ممشى أخضر بطول ١٫٢ كم. الجراج تحت الأرض، فتبقى الأرض للناس والزرع.']],
+['club',['Then everyone wants water.','ثم يريد الجميع السباحة.'],['The clubhouse is designed with swimming pools and a gym.','النادي مصمم بحمامات سباحة وصالة رياضية.']],
+['pool',['A whole Friday, without leaving.','يوم جمعة كامل دون خروج.'],['80% of ONE33 is landscape and open space.','٨٠٪ من ONE33 مسطحات خضراء ومفتوحة.']]],
+foot:['School run: Hayah West International School is about 1 minute away.','مدرسة حياة ويست الدولية على بعد دقيقة تقريبًا.'],next:['Stay for the evening','ابقَ حتى المساء']},
+{id:'yours',when:['6:00 pm','٦:٠٠ مساءً'],photo:'dusk',title:()=>[`${me.you?me.you+', t':'T'}his could be your every day.`,`${me.you?me.you+'، ':''}قد يكون هذا يومك كل يوم.`],text:['Home C-X2: 3 bedrooms, 172 m² gross, floors 1–3. Ask the sales team for price, payment plan, finishing, delivery date and availability.','وحدة C-X2: ثلاث غرف نوم، ١٧٢ م²، الأدوار ١–٣. اسأل المبيعات عن السعر والسداد والتشطيب والتسليم والتوافر.']}];
+
+/* two stories, one home. Beat: [image, title, text, focus x %, what is shown] */
+const BEAT={
+friends:['friends',['The girls are coming over.','الصديقات في الطريق.'],['Windows down, music up. Your place is the meeting point now.','النوافذ مفتوحة والموسيقى عالية. بيتك أصبح ملتقى الجميع.'],74],
+hiscar:['hiscar',['Back from the weekend.','العودة من عطلة نهاية الأسبوع.'],['Bags out, shoulders down. This is the part of the trip you were waiting for.','تُنزل الحقائب وترتاح. هذه أجمل لحظة في الرحلة.'],66,'town'],
+hishome:['hishome',['Quiet streets, planted edges.','شوارع هادئة تحفها الخضرة.'],['The kind of arrival that slows you down.','وصول يجعلك تهدأ.'],96,'town'],
+herdoor:['herdoor',['Out of the door, smiling.','تخرجين من الباب مبتسمة.'],['Shops, dining and the promenade are part of the community you live in.','المحلات والمطاعم والممشى جزء من المجتمع الذي تعيشين فيه.'],56,'town'],
+stroller:['stroller',['The early walk is yours.','جولة الصباح الباكر لك.'],['The youngest dozes, you get the quiet. A 1.2 km promenade gives you room to wander.','ينام الصغير وتستمتع بالهدوء. ممشى بطول ١٫٢ كم.'],34,'town'],
+play:['play',['“Can we go to the playground?”','«ممكن نروح الملاهي؟»'],['A kids’ playground designed with safety in mind, with slides, swings and seats where parents gather.','منطقة ألعاب مصممة مع مراعاة الأمان، بزحاليق وأراجيح وجلسات للأهل.'],50],
+bike:['bike',['They take the bikes.','يأخذون الدراجات.'],['A 4 km biking network winds through greenery and water. Parking is underground, leaving the ground level to people and planting.','شبكة دراجات بطول ٤ كم. الجراج تحت الأرض فتبقى الأرض للناس والزرع.'],55],
+jump:['jump',['Three, two, one, jump!','ثلاثة، اثنان، واحد، اقفز!'],['Summer sounds like this. In an apartment, the clubhouse pools are where it happens.','هكذا يبدو الصيف. ولسكان الشقق حمامات سباحة النادي.'],62,'villa'],
+villas:['villas',['If the family grows.','وإذا كبرت العائلة.'],['ONE33 also has town houses and standalone villas. Ask sales about them.','يضم ONE33 أيضًا تاون هاوس وفيلات مستقلة. اسأل المبيعات.'],62,'villa'],
+street:['street',['An evening stroll.','نزهة المساء.'],['Past the town houses, along lit paths, with nowhere to hurry to.','بجوار التاون هاوس وعلى ممرات مضيئة، بلا استعجال.'],36,'town'],
+swing:['swing',['Lights on at home.','أنوار البيت مضاءة.'],['One last swing, then upstairs.','أرجوحة أخيرة ثم إلى البيت.'],56],
+gardendusk:['gardendusk',['The gardens after sunset.','الحدائق بعد الغروب.'],['Low-rise buildings, warm windows and a path that winds between them.','مبانٍ منخفضة ونوافذ مضيئة وممر يتعرج بينها.'],24],
+bench:['bench',['Ten minutes, just for you.','عشر دقائق لكِ وحدك.'],['Your music, a bench, and the sky turning blue.','موسيقاك ومقعد وسماء تزداد زرقة.'],32],
+v_gate:['v_gate',['Through the gate.','عبر البوابة.'],['Three gates lead into ONE33. Then a short walk to your door.','ثلاث بوابات تؤدي إلى ONE33، ثم خطوات قليلة إلى بابك.'],50],
+v_pool:['v_pool',['Water, lawns and paths.','مياه ومسطحات خضراء وممرات.'],['Seen from a terrace, then from above. The community is built around open space.','من التراس ثم من الأعلى. المجتمع مبني حول المساحات المفتوحة.'],50],
+v_villa:['v_villa',['If you want more space.','إذا أردت مساحة أكبر.'],['Double-height living and a courtyard, as designed for the larger homes at ONE33.','معيشة بارتفاع مزدوج وفناء، كما صُممت للمنازل الأكبر في ONE33.'],50,'villa'],
+v_fit:['v_fit',['A workout outdoors.','تمرين في الهواء الطلق.'],['Open-air fitness spots along the paths.','أماكن تمرين مفتوحة على طول الممرات.'],50],
+v_dusk:['v_dusk',['Your terrace, at dusk.','تراسك وقت الغروب.'],['Lit paths, quiet lawns and low rooftops in the blue hour.','ممرات مضاءة ومسطحات هادئة ومبانٍ منخفضة في الساعة الزرقاء.'],50],
+entrance:['entrance',['Your car stays underground.','سيارتك تبقى تحت الأرض.'],['Take the lift up from the parking. Each building has a double entrance.','اصعد بالمصعد من الجراج. ولكل مبنى مدخلان.'],50]};
+const STORY={
+her:{arrive:['friends','v_gate','gardendusk','entrance'],out:['herdoor','play','v_pool','bike','v_villa','jump'],eve:['street','v_dusk','swing','bench','villas'],end:'bench',endX:32},
+his:{arrive:['hiscar','v_gate','hishome','entrance'],out:['stroller','play','v_pool','bike','v_fit','v_villa','jump'],eve:['street','v_dusk','swing','gardendusk','villas'],end:'swing',endX:56}};
+const SHOWN={town:['Lifestyle image showing a town house, not apartment C-X2.','صورة توضح تاون هاوس وليست الشقة C-X2.'],villa:['Lifestyle image showing a villa, not apartment C-X2.','صورة توضح فيلا وليست الشقة C-X2.']};
+let lead=location.hash==='#his'?'his':'her',CH=[];
+function story(who){lead=who;const s=STORY[who],b=a=>a.map(k=>BEAT[k]);
+CH=BASE.slice();CH[0]={...CH[0],photos:b(s.arrive)};CH[7]={...CH[7],photos:b(s.out)};
+CH.splice(8,0,{id:'eve',when:['5:45 pm','٥:٤٥ مساءً'],photos:b(s.eve),next:['One last look','نظرة أخيرة']});
+CH[9]={...CH[9],photo:s.end,fx:s.endX}}
+const NAMES={meadow:['Meadow','مرج'],sky:['Sky','سماء'],blossom:['Blossom','زهر'],sunny:['Sunshine','شمس'],sand:['Warm sand','رملي'],olive:['Olive grove','زيتوني'],dusk:['Blue hour','أزرق الغسق'],clay:['Terracotta','طيني']};
+function photo(name,alt,fx=50){const vd=$('#vid'),isV=!!name&&name.startsWith('v_');if(isV){vd.style.objectPosition=fx+'% 50%';vd.classList.add('life');if(vd.dataset.n!==name){vd.dataset.n=name;vd.src=name+'.mp4'}vd.style.opacity=1;const pl=vd.play();if(pl)pl.catch(()=>{})}else{vd.style.opacity=0;vd.pause()}$('#sky').style.background=name?'#11140e':target.sky;const p=$('#photo');if(name){p.style.objectPosition=fx+'% 50%';p.classList.toggle('life',name in BEAT&&!['play','bike','entrance'].includes(name))}if(!name){p.style.opacity=0;p.style.pointerEvents='none';return}
+if(p.dataset.n!==name){p.dataset.n=name;p.classList.remove('move');p.src=name+'.webp';void p.offsetWidth;p.classList.add('move')}p.alt=alt||'';p.style.opacity=1;p.style.pointerEvents='auto'}
+function go(i){step=i;hide=false;beat=0;styled=false;walk=false;const c=CH[i];
+if(c.spot&&R){setTime(c.time);goSpot(c.spot,c.look,c.y)}render();$('#card').scrollTop=0}
+function render(){const c=CH[step];
+$('#lang').textContent=ar?'English':'العربية';label();
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+const w=$('#welcome');w.hidden=step>=0;
+$('#dots').replaceChildren(...(step<0?[]:CH.map((q,i)=>{const b=B('',()=>go(i),i<=step?'on':'');b.setAttribute('aria-label',T(q.when));return b})));
+$('#pad').hidden=!(walk&&hide);$('#card').hidden=step<0;$('#steam').replaceChildren();
+if(step<0){$('#peek').hidden=true;$('#shade').style.opacity=1;photo('gardendusk','',30);$('#mini').hidden=true;
+const inp=(k,ph)=>{const i=el('input',{id:'in-'+k,value:me[k],placeholder:T(ph),maxLength:20});i.setAttribute('aria-label',T(ph));i.oninput=()=>{me[k]=i.value.trim()};return i};
+w.replaceChildren(el('div',{className:'inner'},el('h1',{},T(['Come home.','ارجع إلى بيتك.'])),el('p',{},T(['Spend a day in your apartment at ONE33, Sheikh Zayed. Add names if you like, then choose whose day to live.','عِش يومًا في شقتك في ONE33 بالشيخ زايد. أضف الأسماء إن أحببت، ثم اختر يوم من تعيش.'])),
+el('div',{className:'row'},inp('you',['Your name','اسمك']),inp('partner',['Your partner’s name','اسم شريك حياتك']),inp('kid',['Your child’s name','اسم طفلك'])),
+el('div',{className:'leads'},...[['her','herdoor',['Her day','يومها'],56],['his','hiscar',['His day','يومه'],66]].map(([who,img,label,fx])=>{const bt=B('',()=>{story(who);try{history.replaceState(null,'','#'+who)}catch(e){}sign();go(0)},'lead',lead===who);bt.append(el('img',{src:img+'.webp',alt:'',style:`object-position:${fx}% 30%`}),el('span',{},T(label)));return bt})),
+el('p',{className:'note'},T(['Optional. Names stay on this screen and are not saved or sent.','اختياري. الأسماء لا تُحفظ ولا تُرسل.']))));return}
+const box=el('div',{className:'inner'});let title=c.title,text=c.text,pic=c.photo,fx=c.fx,shown;
+if(c.photos){const p=c.photos[beat];pic=p[0];title=p[1];text=p[2];fx=p[3];shown=p[4]}
+if(typeof title==='function')title=title();
+const show3d=!!c.spot&&!styled&&R;
+photo(show3d?null:(styled?c.mood:(pic||c.mood||'recd')),T(title),fx);
+$('#mini').hidden=!show3d;
+box.append(el('div',{className:'when'},T(c.when)),el('h2',{},T(title)),el('p',{},T(text)));
+if(c.id==='yours'){const note=el('textarea',{id:'note',rows:3,readOnly:true});
+note.value=T([`Hello${me.you?', I am '+me.you:''}. I took the ONE33 home journey and I am interested in apartment C-X2. I like the ${NAMES[opt.master][0]} bedroom and the ${NAMES[opt.kid][0]} children’s room. Please share price, payment plan and a time to visit.`,`مرحبًا${me.you?'، أنا '+me.you:''}. أنا مهتم بالشقة C-X2 في ONE33. برجاء إرسال السعر وخطة السداد وموعد للزيارة.`]);
+const cp=B(T(['Copy my message','انسخ رسالتي']),()=>{const fail=()=>{note.select();cp.textContent=T(['Select and copy','حدد وانسخ'])};try{navigator.clipboard.writeText(note.value).then(()=>cp.textContent=T(['Copied','تم النسخ']),fail)}catch(e){fail()}});
+box.append(note,el('div',{className:'row'},el('a',{className:'btn go',href:'tel:15760'},T(['Call 15760 to visit','اتصل ١٥٧٦٠ للزيارة'])),cp,B(T(['Start again','من البداية']),()=>{spot='door';cam.x=X(127);cam.z=Z(1135);go(-1)})),el('p',{className:'note'},T(['Sales office: Arkan Plaza, Sheikh Zayed City. Developer: Arkan Palm.','مكتب المبيعات: أركان بلازا، الشيخ زايد. المطور: أركان بالم.'])))}
+if(c.style&&!styled){const set=c.style==='kid'?KID:MST;box.append(el('div',{className:'row sw'},...Object.keys(set).map(k=>{const b=B(T(NAMES[k]),()=>{opt[c.style]=k;rebuild();render()},'',opt[c.style]===k);b.prepend(el('span',{className:'swatch',style:`background:${set[k][1]}`}));return b})))}
+const tools=el('div',{className:'row'});
+if(c.spot&&R&&!styled){
+if(c.style==='kid')tools.append(B(T(time==='night'?['Open the curtains to day','نور النهار']:['Lights out','أطفئ النور']),()=>{setTime(time==='night'?'day':'night');render()}));
+if(c.style==='master')tools.append(B(T(time==='morning'?['Evening light','إضاءة المساء']:['Morning light','نور الصباح']),()=>{setTime(time==='morning'?'evening':'morning');render()}));
+if(c.id!=='coffee')tools.append(B(T(walk?['Stop walking','إيقاف المشي']:['Walk around myself','تجول بنفسك']),()=>{walk=!walk;path&&finish();path=null;cam.y=1.6;hide=walk;render()},'',walk))}
+if(c.mood&&R)tools.append(B(T(styled?['Back to my 3D home','العودة للمنزل ثلاثي الأبعاد']:['See the design mood','شاهد التصميم']),()=>{styled=!styled;walk=false;render()}));
+if(tools.children.length)box.append(tools);
+const nav=el('div',{className:'row'});
+if(step>0||beat>0)nav.append(B(T(['Back','رجوع']),()=>{if(beat>0){beat--;render()}else go(step-1)}));
+if(c.photos&&beat<c.photos.length-1)nav.append(B(T(['Keep going','تابع']),()=>{beat++;render()},'go'));
+else if(c.next)nav.append(B(T(c.next),()=>go(step+1),'go'));
+box.append(nav);
+if(c.foot&&beat===c.photos.length-1)box.append(el('p',{className:'note'},T(c.foot)));
+const note=shown?SHOWN[shown]:styled?['Design render from ONE33, shown for mood. It is not this exact room.','تصميم من ONE33 للإيحاء، وليس لهذه الغرفة تحديدًا.']:c.spot?['3D impression shaped from plan C-X2. Furniture, finishes and the view are illustrative.','تصور ثلاثي الأبعاد من مخطط C-X2. الأثاث والتشطيبات والمنظر للإيضاح.']:['Illustrative imagery. Amenities are shown as designed.','صور للإيضاح. المرافق حسب التصميم.'];
+box.append(el('p',{className:'note'},R?T(note):T(['3D is not available on this device, so you are seeing design renders.','العرض ثلاثي الأبعاد غير متاح على هذا الجهاز.'])));
+$('#card').replaceChildren(box);$('#pad').hidden=!(walk&&hide);$('#card').hidden=hide;$('#peek').hidden=false;$('#peek').textContent=T(hide?['Show story','أظهر القصة']:['Just the view','المنظر فقط']);$('#shade').style.opacity=hide?0:1;
+if(c.id==='coffee')for(let i=0;i<3;i++)$('#steam').append(el('div',{className:'steam',style:`animation-delay:${i*1.2}s`}))}
+/* look and walk */
+let drag=null;const cv=$('#gl');
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];path&&(cam.y=path.y,path=null,finish());cv.setPointerCapture(e.pointerId)};
+function finish(){const p=ROUTE[spot].at(-1);cam.x=X(p[0]);cam.z=Z(p[1])}
+cv.onpointermove=e=>{if(!drag)return;cam.yaw-=(e.clientX-drag[0])*.005;cam.pitch=Math.max(-.9,Math.min(.7,cam.pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+const keys=new Set();
+const KEY={ArrowUp:'f',w:'f',ArrowDown:'b',s:'b',ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r'};
+addEventListener('keydown',e=>{if(walk&&KEY[e.key]&&!/INPUT|TEXTAREA/.test(e.target.tagName)){keys.add(KEY[e.key]);e.preventDefault()}});
+addEventListener('keyup',e=>keys.delete(KEY[e.key]));addEventListener('blur',()=>keys.clear());
+for(const[k,s,col,row,n]of[['f','▲',2,1,'Forward'],['l','◀',1,2,'Turn left'],['b','▼',2,2,'Back'],['r','▶',3,2,'Turn right']]){const b=B(s,null);b.style.gridArea=`${row}/${col}`;b.setAttribute('aria-label',n);b.onpointerdown=()=>keys.add(k);b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys.delete(k);$('#pad').append(b)}
+const free=(x,z)=>!walls.some(w=>x>w[0]-.16&&x<w[2]+.16&&z>w[1]-.16&&z<w[3]+.16)&&x>.3&&x<15.4&&z>.15&&z<11.2;
+let last=performance.now();
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;
+if(path){const k=Math.min((now-path.t0)/path.dur,1),e=k*k*(3-2*k),d=e*path.total;let i=1;while(i<path.len.length-1&&path.len[i]<d)i++;
+const a=path.way[i-1],b=path.way[i],f=(d-path.len[i-1])/((path.len[i]-path.len[i-1])||1);cam.x=a[0]+(b[0]-a[0])*f;cam.z=a[1]+(b[1]-a[1])*f;cam.y=path.y0+(path.y-path.y0)*e;
+const heading=Math.atan2(b[0]-a[0],-(b[1]-a[1])),settle=k>.68;cam.yaw=turn(cam.yaw,settle?path.yaw:heading,settle?.09:.07);cam.pitch+=((settle?path.pitch:-.08)-cam.pitch)*.08;
+if(k===1){cam.yaw=path.yaw;cam.pitch=path.pitch;path=null}}
+if(walk){if(keys.has('l'))cam.yaw-=1.7*dt;if(keys.has('r'))cam.yaw+=1.7*dt;const m=(keys.has('f')?1:0)-(keys.has('b')?1:0);if(m){const nx=cam.x+Math.sin(cam.yaw)*m*1.7*dt,nz=cam.z-Math.cos(cam.yaw)*m*1.7*dt;if(free(nx,cam.z))cam.x=nx;if(free(cam.x,nz))cam.z=nz}}
+const k=Math.min(dt*2.5,1);for(const n of['sunC','amb','fog'])L[n]=L[n].map((v,i)=>v+(target[n][i]-v)*k);L.lamps+=(target.lamps-L.lamps)*k;
+if(R&&step>=0&&CH[step].spot&&!styled){R.draw(cam,L);
+const px=cam.x*S+30,pz=cam.z*S+220,y=$('#you');y.style.left=`calc(4px + (100% - 8px) * ${px/1938})`;y.style.top=`calc(4px + (100% - 8px) * ${pz/1612})`;y.style.transform=`rotate(${cam.yaw}rad)`}
+const st=$('#steam').children;if(st.length&&R){const w=cv.clientWidth,h=cv.clientHeight,f=1/Math.tan((w/h<1?1.35:1.02)/2);[...st].forEach((s,i)=>{const t=[[500,100],[545,92],[500,100]][i],dx=X(t[0])-cam.x,dy=.82-cam.y,dz=Z(t[1])-cam.z,fw=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.cos(cam.pitch)],rt=[Math.cos(cam.yaw),0,Math.sin(cam.yaw)],up=[-Math.sin(cam.yaw)*Math.sin(cam.pitch),Math.cos(cam.pitch),Math.cos(cam.yaw)*Math.sin(cam.pitch)],D=a=>a[0]*dx+a[1]*dy+a[2]*dz,z=D(fw);
+s.style.display=z>.1&&!path?'block':'none';s.style.left=(w/2+D(rt)/z*f*h/2-10)+'px';s.style.top=(h*(w/h<1?.33:.38)-D(up)/z*f*h/2-88)+'px'})}
+requestAnimationFrame(frame)}
+/* background music: starts at the first tap (browsers block earlier sound), loops across the journey */
+let sound=true;const bgm=$('#bgm');
+function label(){const on=!bgm.paused;$('#snd').setAttribute('aria-pressed',on);$('#snd').textContent=T(on?['Music on','الموسيقى تعمل']:['Music off','الموسيقى متوقفة'])}
+function play(){if(!sound||!bgm.paused)return;const p=bgm.play();if(p)p.catch(()=>{})}
+bgm.onplay=bgm.onpause=label;
+for(const ev of['pointerup','click','keydown'])addEventListener(ev,e=>{if(!(e.target.closest&&e.target.closest('#snd')))play()},true);
+$('#snd').onclick=()=>{sound=bgm.paused;sound?play():bgm.pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else play()});
+$('#peek').onclick=()=>{hide=!hide;render()};
+$('#lang').onclick=()=>{ar=!ar;sign();render()};
+story(lead);rebuild();setTime('morning');render();addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(STORY[h]){story(h);go(-1)}});requestAnimationFrame(frame);
+</script>
+
+</body></html>
