@@ -15,10 +15,11 @@ def http(method, path, body=None, extra=None):
 url = "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
 s, t = http("GET", "/health"); log["steps"].append({"health": [s, t[:300]]}); save()
 cands = [
-  {"frames": [{"url": url}], "targetResolution": [1280, 720]},
-  {"frames": [{"image": {"url": url}}], "targetResolution": [1280, 720]},
-  {"request": {"frames": [{"url": url}], "targetResolution": [1280, 720]}},
-  {"input": {"frames": [{"url": url}], "targetResolution": [1280, 720]}},
+  {"frames": [{"imageAsset": {"url": url}}], "targetResolution": [1280, 720]},
+  {"frames": [{"imageAsset": url}], "targetResolution": [1280, 720]},
+  {"frames": [{"imageAsset": {"uri": url}}], "targetResolution": [1280, 720]},
+  {"frames": [{"imageAsset": {"source": "uri", "uri": url}}], "targetResolution": [1280, 720]},
+  {"frames": [{"imageAsset": {"type": "url", "url": url}}], "targetResolution": [1280, 720]},
 ]
 op = None
 for body in cands:
