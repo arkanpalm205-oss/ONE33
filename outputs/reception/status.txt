@@ -1,0 +1,40 @@
+error
+Traceback (most recent call last):
+  File "/home/runner/work/ONE33/ONE33/tools/make_worlds.py", line 16, in call
+    with urllib.request.urlopen(req, timeout=300) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/ONE33/ONE33/tools/make_worlds.py", line 101, in <module>
+    make(room)
+    ~~~~^^^^^^
+  File "/home/runner/work/ONE33/ONE33/tools/make_worlds.py", line 54, in make
+    ids = [upload(f"{src}/{f}") for f in files]
+           ~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/ONE33/ONE33/tools/make_worlds.py", line 27, in upload
+    info = call("POST", f"{BASE}/media-assets:prepare_upload",
+                {"file_name": name[:64], "extension": ext, "kind": "image", "metadata": {}})
+  File "/home/runner/work/ONE33/ONE33/tools/make_worlds.py", line 20, in call
+    raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {e.read().decode()[:1500]}")
+RuntimeError: POST https://api.worldlabs.ai/marble/v1/media-assets:prepare_upload -> HTTP 401: {
+  "message":"Unauthorized",
+  "request_id":"96a1cb4eac21517c31b9e31e0b07de5f"
+}
