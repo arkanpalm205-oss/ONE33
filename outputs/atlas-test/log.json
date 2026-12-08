@@ -1,0 +1,85 @@
+{
+ "key_length": 51,
+ "steps": [
+  {
+   "health": [
+    200,
+    "{\"status\":\"ok\",\"service\":\"marble-api-server\",\"version\":\"ea0c1055b8b7c39932d5f35806a9c791dc927899\"}"
+   ]
+  },
+  {
+   "submit": {
+    "body": {
+     "frames": [
+      {
+       "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
+      }
+     ],
+     "targetResolution": [
+      1280,
+      720
+     ]
+    },
+    "status": 422,
+    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\",0,\"imageAsset\"],\"msg\":\"Field required\",\"input\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"frames\",0,\"url\"],\"msg\":\"Extra inputs are not permitted\",\"input\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}]}"
+   }
+  },
+  {
+   "submit": {
+    "body": {
+     "frames": [
+      {
+       "image": {
+        "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
+       }
+      }
+     ],
+     "targetResolution": [
+      1280,
+      720
+     ]
+    },
+    "status": 422,
+    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\",0,\"imageAsset\"],\"msg\":\"Field required\",\"input\":{\"image\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"frames\",0,\"image\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}}]}"
+   }
+  },
+  {
+   "submit": {
+    "body": {
+     "request": {
+      "frames": [
+       {
+        "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
+       }
+      ],
+      "targetResolution": [
+       1280,
+       720
+      ]
+     }
+    },
+    "status": 422,
+    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\"],\"msg\":\"Field required\",\"input\":{\"request\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"request\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}]}"
+   }
+  },
+  {
+   "submit": {
+    "body": {
+     "input": {
+      "frames": [
+       {
+        "url": "https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280"
+       }
+      ],
+      "targetResolution": [
+       1280,
+       720
+      ]
+     }
+    },
+    "status": 422,
+    "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"frames\"],\"msg\":\"Field required\",\"input\":{\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}},{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"input\"],\"msg\":\"Extra inputs are not permitted\",\"input\":{\"frames\":[{\"url\":\"https://images.pexels.com/photos/31252468/pexels-photo-31252468.jpeg?auto=compress&cs=tinysrgb&w=1280\"}],\"targetResolution\":[1280,720]}}]}"
+   }
+  }
+ ]
+}
