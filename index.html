@@ -379,7 +379,7 @@ if(c.style==='kid')tools.append(B(T(time==='night'?['Open the curtains to day','
 if(c.style==='master')tools.append(B(T(time==='morning'?['Evening light','إضاءة المساء']:['Morning light','نور الصباح']),()=>{setTime(time==='morning'?'evening':'morning');render()}));
 if(c.id!=='coffee')tools.append(B(T(walk?['Stop walking','إيقاف المشي']:['Walk around myself','تجول بنفسك']),()=>{walk=!walk;path&&finish();path=null;cam.y=1.6;hide=walk;render()},'',walk))}
 if(c.mood&&R)tools.append(B(T(styled?['Back to my 3D home','العودة للمنزل ثلاثي الأبعاد']:['See the design mood','شاهد التصميم']),()=>{styled=!styled;walk=false;render()}));
-if(tools.children.length)box.append(tools);
+if(c.id==='living'&&location.hostname.endsWith('github.io'))tools.append(B(T(['Explore this room in 3D (AI preview)','استكشف الغرفة بتقنية 3D (معاينة بالذكاء الاصطناعي)']),()=>{location.href='splat.html#reception'}));if(tools.children.length)box.append(tools);
 const nav=el('div',{className:'row'});
 if(step>0||beat>0)nav.append(B(T(['Back','رجوع']),()=>{if(beat>0){beat--;render()}else go(step-1)}));
 if(c.photos&&beat<c.photos.length-1)nav.append(B(T(['Keep going','تابع']),()=>{beat++;render()},'go'));

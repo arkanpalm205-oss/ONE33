@@ -14,7 +14,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 </head><body>
 <div class="ui" id="top"><a id="back" href="./">&larr; Back to the story</a><button id="reset" type="button">Reset view</button></div>
 <div id="msg">Loading the 3D room&hellip;</div>
-<div class="ui" id="bot"><div id="note">AI-generated 3D preview built from one design render. Parts you can't see in the render are invented. Drag to look around; scroll or pinch to step in and out.</div></div>
+<div class="ui" id="bot"><div id="note">AI-generated 3D preview built from one design render. Parts you can't see in the render are invented. Drag to look around; scroll or pinch to step in and out. The photo-real part is straight ahead.</div></div>
 <script type="module">
 import * as THREE from 'three';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
@@ -37,7 +37,7 @@ try {
   apply();
   const cv = renderer.domElement; let drag = null, pinch = null;
   cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .004; pitch = Math.max(-.8, Math.min(.8, pitch + (e.clientY - drag[1]) * .004)); drag = [e.clientX, e.clientY]; apply(); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw = Math.max(-1.05, Math.min(1.05, yaw + (e.clientX - drag[0]) * .004)); pitch = Math.max(-.5, Math.min(.5, pitch + (e.clientY - drag[1]) * .004)); drag = [e.clientX, e.clientY]; apply(); });
   cv.addEventListener('pointerup', () => drag = null); cv.addEventListener('pointercancel', () => drag = null);
   cv.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(-MAXD * .4, Math.min(MAXD, dist - e.deltaY * .002)); apply(); }, { passive: false });
   cv.addEventListener('touchmove', e => { if (e.touches.length !== 2) return; const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) { dist = Math.max(-MAXD * .4, Math.min(MAXD, dist - (d - pinch) * .01)); apply(); } pinch = d; }, { passive: true });
