@@ -1,0 +1,7 @@
+ok
+{
+ "files": {
+  "draft.spz": 7905115
+ },
+ "cost": null
+}

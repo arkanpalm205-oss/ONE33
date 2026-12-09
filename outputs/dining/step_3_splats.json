@@ -1,0 +1,24 @@
+{
+ "id": "ce76dbbf7a6a4a8bb28cb1fc22d29dc2",
+ "ownerId": "acct_5fec5f57ae7946feb4d9f19ffa4c8986",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.posedImages2Splats.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "posedImages2Splats",
+  "taskVersion": "v1"
+ },
+ "done": true,
+ "error": null,
+ "expiresAtSecs": null,
+ "createdAtSecs": 1796830800,
+ "response": {
+  "draftSplat": {
+   "assetId": "asset_8e4ac6dbb2bd1280f05b8edc0a0b1795",
+   "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_8e4ac6dbb2bd1280f05b8edc0a0b1795?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261209%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261209T154044Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_8e4ac6dbb2bd1280f05b8edc0a0b1795.spz%22&X-Goog-Signature=463a57006e7bca85d583c63d51f495057baf2c42f3050eecfb97bbeda7c722f521a4663017a0a77a25fdf955f2f73af1ce090f3153fdfa87ab74b7a4a11cbff3251091a802847897704cf8c7b91c2fda652369c1ac38649284e9f30d2aede2de3500ab7dbb87ffb948e93078cf07060da34a9e932568db2a03841c7adbfbe1bcaf7f8f0a121fb8562ed89189dc24e0351942182b4648604a6a9a17e559af246428ddb9e048ec33288452c6b9c60032d0cb04b7bd24445fb2308b605ac47c0aff1cc7a2dcae1362ee177bb27f88a7e64fc5def35121cc51e26fc61c0f9b7a6dcf21405ca896efad275ec5c27b941a8aa49b7c754584c35bdc5b26586d2e94a859"
+  },
+  "refinedSplats": {}
+ },
+ "name": "accounts/acct_5fec5f57ae7946feb4d9f19ffa4c8986/projects/proj_104134e060a348f8abe48e29bb9ccd72/operations/ce76dbbf7a6a4a8bb28cb1fc22d29dc2"
+}
