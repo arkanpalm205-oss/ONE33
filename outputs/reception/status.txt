@@ -1,19 +1,7 @@
-error
-sr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 422: Unprocessable Entity
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/ONE33/ONE33/tools/atlas_room.py", line 87, in <module>
-    try: make(room)
-         ~~~~^^^^^^
-  File "/home/runner/work/ONE33/ONE33/tools/atlas_room.py", line 62, in make
-    ids = [upload(f"{src}/{f}") for f in files]
-           ~~~~~~^^^^^^^^^^^^^^
-  File "/home/runner/work/ONE33/ONE33/tools/atlas_room.py", line 34, in upload
-    a = http("POST", "/assets", {"asset": {"displayName": os.path.basename(path)[:200], "type": "image", "base64": f"data:{mime};base64,{b64}"}})
-  File "/home/runner/work/ONE33/ONE33/tools/atlas_room.py", line 14, in http
-    raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {e.read().decode()[:2500]}")
-RuntimeError: POST /assets -> HTTP 422: {"detail":[{"type":"value_error","loc":["body","asset"],"msg":"Value error, type cannot be combined with base64","input":{"displayName":"1.jpg","type":"image","base64":"data:image/jpeg;base64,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
+ok
+{
+ "files": {
+  "splat_2000000.spz": 31767469
+ },
+ "cost": null
+}
