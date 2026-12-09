@@ -1,0 +1,24 @@
+name: Screenshot the 3D room
+on:
+  push:
+    paths: ["run/shot.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/shot.py
+      - name: Save screenshots
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add outputs/shots
+          git commit -m "3D room screenshots" || echo "nothing"
+          git pull --rebase -q || true
+          git push || true
