@@ -1,0 +1,25 @@
+name: Atlas rooms
+on:
+  push:
+    paths: ["run/atlas_request.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rooms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/atlas_room.py
+        env:
+          WLT_API_KEY: ${{ secrets.WORLDLABS_API_KEY }}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add outputs
+          git commit -m "Atlas room results" || echo "nothing"
+          git pull --rebase -q || true
+          git push || true
