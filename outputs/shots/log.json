@@ -1,18 +1,14 @@
 {
  "1": {
-  "ready": false,
+  "ready": true,
   "error": null,
-  "console": [
-   "Failed to resolve module specifier \"three/addons/postprocessing/Pass.js\". Relative references must start with either \"/\", \"./\", or \"../\"."
-  ],
-  "secs": 150
+  "console": [],
+  "secs": 10
  },
  "0": {
-  "ready": false,
+  "ready": true,
   "error": null,
-  "console": [
-   "Failed to resolve module specifier \"three/addons/postprocessing/Pass.js\". Relative references must start with either \"/\", \"./\", or \"../\"."
-  ],
-  "secs": 150
+  "console": [],
+  "secs": 22
  }
 }
