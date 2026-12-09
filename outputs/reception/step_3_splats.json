@@ -1,5 +1,5 @@
 {
- "id": "feda0d8fb2754ca4b84671ddc060d75d",
+ "id": "e3f4c397a00149ef88c822f32604c323",
  "ownerId": "acct_5fec5f57ae7946feb4d9f19ffa4c8986",
  "metadata": {
   "@type": "type.worldlabs.ai/wlt.marble.v2.posedImages2Splats.metadata",
@@ -12,15 +12,13 @@
  "done": true,
  "error": null,
  "expiresAtSecs": null,
- "createdAtSecs": 1796805365,
+ "createdAtSecs": 1796806518,
  "response": {
-  "draftSplat": null,
-  "refinedSplats": {
-   "2000000": {
-    "assetId": "asset_c6ef550e909b044c01aeb44dfabf2328",
-    "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_c6ef550e909b044c01aeb44dfabf2328?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261209%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261209T085319Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_c6ef550e909b044c01aeb44dfabf2328.spz%22&X-Goog-Signature=0f0ff36f9113784fc56690749b0fe3370a3141962da44aa5bf8cc4e30a412cabadef1556bda587bf2e0ea43a9c523b9701b35e6bdd4d1c17c610fe75d5854831be655aa0279ba5a14b5c0258a92399e8494ed4c066a07a7e78df2fd5dbdd079b8d1914786d5850d17611dad4ac28c71c85759f802e4eeb62842c371ac7817fa93020eee51ed20206b23d91e9dee6194118b0b43721713f0f93e774749bdf690fe291183879d8052225d58bb1cd5b62645a060092d5b105692eac5cbce938427620f2a96720b3d8fa85e3fea9b49cac56afb62faa020090cea0167fa4d04c23eecb1e9c55f81975342f079967c4cf49dd3d433a058798f1bf95aa23dd3ffa013f"
-   }
-  }
+  "draftSplat": {
+   "assetId": "asset_b0a1e69f4f12c78e75a542d9491d5fb3",
+   "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5fec5f57ae7946feb4d9f19ffa4c8986/proj_104134e060a348f8abe48e29bb9ccd72/asset_b0a1e69f4f12c78e75a542d9491d5fb3?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=marble-api-server-prod%40wlt-marble.iam.gserviceaccount.com%2F20261209%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261209T085653Z&X-Goog-Expires=86400&X-Goog-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22asset_b0a1e69f4f12c78e75a542d9491d5fb3.spz%22&X-Goog-Signature=0d21f76816d8d492b97c22ff66a95278289ac0d81cf7a92d380b7cfe8903df9da4799fad219599fd00f7013e12e112ed03c0a573bbbaf5d67f3f8dd15690fdb2fe533bf98f63c0cad9e0ba18b8412a00c242f78caa481e543f19d55202b67fdc9b3480e185df3d5341a78564472f70dca1b0e834024cd35b11dc1b065c558e166f1e7a0b197fcec503d911ddfaab286e67be6b166603840754c9be0ac1092ac17c106b658aec0fff98e3677685fba5743a0bc84d44ab2defc8be5cbf9d1e84c48dee0953229b12189b7cb220f236fd7a39ff93f4b977801b63e67046b167986379a96278d85511b67777ae344e4b4892bc936ad22126f528b68de416db71a7b6"
+  },
+  "refinedSplats": {}
  },
- "name": "accounts/acct_5fec5f57ae7946feb4d9f19ffa4c8986/projects/proj_104134e060a348f8abe48e29bb9ccd72/operations/feda0d8fb2754ca4b84671ddc060d75d"
+ "name": "accounts/acct_5fec5f57ae7946feb4d9f19ffa4c8986/projects/proj_104134e060a348f8abe48e29bb9ccd72/operations/e3f4c397a00149ef88c822f32604c323"
 }

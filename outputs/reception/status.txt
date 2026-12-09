@@ -1,7 +1,7 @@
 ok
 {
  "files": {
-  "splat_2000000.spz": 31767469
+  "draft.spz": 7892347
  },
  "cost": null
 }
