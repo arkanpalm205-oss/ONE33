@@ -46,6 +46,10 @@ try {
   document.getElementById('back').onclick = e => { if (history.length > 1 && document.referrer) { e.preventDefault(); history.back(); } };
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
   renderer.setAnimationLoop(() => renderer.render(scene, camera));
-  await splat.initialized; msg.remove(); window.__ready = true;
+  await splat.initialized; msg.remove();
+  let bb = null; try { const b = splat.getBoundingBox ? splat.getBoundingBox(true) : null; if (b) bb = { min: b.min.toArray(), max: b.max.toArray() }; } catch (e) { bb = String(e); }
+  window.__info = { n: splat.numSplats, bbox: bb, camera: cfg.position };
+  window.__at = (x, y, z, yw, pt) => { camera.position.set(x, y, z); camera.rotation.order = 'YXZ'; camera.rotation.set(pt, yw, 0); };
+  window.__ready = true;
 } catch (err) { msg.textContent = 'Sorry, this 3D view could not load on this device.'; window.__error = String(err && err.stack || err); }
 </script></body></html>

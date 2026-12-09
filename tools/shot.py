@@ -12,6 +12,11 @@ try:
             t0 = time.time()
             while time.time() - t0 < 150 and not pg.evaluate("window.__ready||window.__error"): time.sleep(2)
             log[flip] = {"ready": pg.evaluate("!!window.__ready"), "error": pg.evaluate("window.__error||null"), "console": errs[:8], "secs": round(time.time() - t0)}
+            log[flip]["info"] = pg.evaluate("window.__info||null")
+            if flip == "0" and log[flip]["info"] and isinstance(log[flip]["info"].get("bbox"), dict):
+                bb = log[flip]["info"]["bbox"]; c = [(a + b) / 2 for a, b in zip(bb["min"], bb["max"])]
+                for i, yw in enumerate([0, 1.57, 3.14, -1.57]):
+                    pg.evaluate(f"window.__at({c[0]},{c[1]},{c[2]},{yw},0)"); time.sleep(4); pg.screenshot(path=f"outputs/shots/center_{i}.jpg", type="jpeg", quality=80)
             for i, (y, pi, d) in enumerate([(0, 0, 0), (0.5, 0, 0), (-0.5, 0, 0), (0, 0, 0.8)]):
                 pg.evaluate(f"window.__look&&window.__look({y},{pi},{d})"); time.sleep(4); pg.screenshot(path=f"outputs/shots/flip{flip}_{i}.jpg", type="jpeg", quality=80)
         b.close()
