@@ -31,7 +31,7 @@ def task(name, body, out, tag, wait_min=45):
 def upload(path):
     b64 = base64.b64encode(open(path, "rb").read()).decode()
     mime = "image/png" if path.lower().endswith(".png") else "image/jpeg"
-    a = http("POST", "/assets", {"asset": {"displayName": os.path.basename(path)[:200], "type": "image", "base64": f"data:{mime};base64,{b64}"}})
+    a = http("POST", "/assets", {"asset": {"displayName": os.path.basename(path)[:200], "base64": f"data:{mime};base64,{b64}"}})
     return (a.get("asset") or a)["id"]
 
 def qmul(a, b):  # xyzw
