@@ -1,35 +1,7 @@
 {
- "1": {
-  "ready": true,
-  "error": null,
-  "console": [],
-  "secs": 9,
-  "info": {
-   "n": 500000,
-   "bbox": {
-    "min": [
-     -32.6875,
-     -15.90625,
-     -36.40625
-    ],
-    "max": [
-     36.3125,
-     29.390625,
-     40.90625
-    ]
-   },
-   "camera": [
-    0,
-    0.9441098570823669,
-    0
-   ]
-  }
- },
  "0": {
   "ready": true,
-  "error": null,
-  "console": [],
-  "secs": 5,
+  "msg_present": false,
   "info": {
    "n": 500000,
    "bbox": {
@@ -49,6 +21,10 @@
     0.9441098570823669,
     0
    ]
-  }
+  },
+  "console": []
+ },
+ "1": {
+  "exception": "-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/page.py\", line 600, in goto\n    return await self._main_frame.goto(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        url=url, timeout=timeout, wait_until=wait_until, referer=referer\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/frame.py\", line 217, in goto\n    await self._channel.goto(\n    ...<4 lines>...\n    )\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:8000/splat.html?flip=1#reception\", waiting until \"domcontentloaded\"\n\n"
  }
 }
