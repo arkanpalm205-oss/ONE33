@@ -316,28 +316,30 @@ foot:['School run: Hayah West International School is about 1 minute away.','م�
 
 /* two stories, one home. Beat: [image, title, text, focus x %, what is shown] */
 const BEAT={
-friends:['friends',['The girls are coming over.','الصديقات في الطريق.'],['Windows down, music up. Your place is the meeting point now.','النوافذ مفتوحة والموسيقى عالية. بيتك أصبح ملتقى الجميع.'],74],
+friends:['terrfriends',['Friends on the terrace.','الأصدقاء على التراس.'],['Someone always ends up on the terrace. Here, the whole evening is outdoors.','دائمًا يجلس أحدهم على التراس. هنا يمتد المساء كله في الهواء الطلق.'],40,'villa'],
 hiscar:['hiscar',['Back from the weekend.','العودة من عطلة نهاية الأسبوع.'],['Bags out, shoulders down. This is the part of the trip you were waiting for.','تُنزل الحقائب وترتاح. هذه أجمل لحظة في الرحلة.'],66,'town'],
 hishome:['hishome',['Quiet streets, planted edges.','شوارع هادئة تحفها الخضرة.'],['The kind of arrival that slows you down.','وصول يجعلك تهدأ.'],96,'town'],
 herdoor:['herdoor',['Out of the door, smiling.','تخرجين من الباب مبتسمة.'],['Shops, dining and the promenade are part of the community you live in.','المحلات والمطاعم والممشى جزء من المجتمع الذي تعيشين فيه.'],56,'town'],
 stroller:['stroller',['The early walk is yours.','جولة الصباح الباكر لك.'],['The youngest dozes, you get the quiet. A 1.2 km promenade gives you room to wander.','ينام الصغير وتستمتع بالهدوء. ممشى بطول ١٫٢ كم.'],34,'town'],
 play:['play',['“Can we go to the playground?”','«ممكن نروح الملاهي؟»'],['A kids’ playground designed with safety in mind, with slides, swings and seats where parents gather.','منطقة ألعاب مصممة مع مراعاة الأمان، بزحاليق وأراجيح وجلسات للأهل.'],50],
 bike:['bike',['They take the bikes.','يأخذون الدراجات.'],['A 4 km biking network winds through greenery and water. Parking is underground, leaving the ground level to people and planting.','شبكة دراجات بطول ٤ كم. الجراج تحت الأرض فتبقى الأرض للناس والزرع.'],55],
-jump:['jump',['Three, two, one, jump!','ثلاثة، اثنان، واحد، اقفز!'],['Summer sounds like this. In an apartment, the clubhouse pools are where it happens.','هكذا يبدو الصيف. ولسكان الشقق حمامات سباحة النادي.'],62,'villa'],
-villas:['villas',['If the family grows.','وإذا كبرت العائلة.'],['ONE33 also has town houses and standalone villas. Ask sales about them.','يضم ONE33 أيضًا تاون هاوس وفيلات مستقلة. اسأل المبيعات.'],62,'villa'],
+jump:['swim',['Then everyone wants water.','ثم يريد الجميع السباحة.'],['Summer sounds like this. The clubhouse is designed with swimming pools and a gym.','هكذا يبدو الصيف. النادي مصمم بحمامات سباحة وصالة رياضية.'],56],
+villas:['aerialg',['If the family grows.','وإذا كبرت العائلة.'],['ONE33 also has town houses and standalone villas. Ask sales about them.','يضم ONE33 أيضًا تاون هاوس وفيلات مستقلة. اسأل المبيعات.'],55,'villa'],
 street:['street',['An evening stroll.','نزهة المساء.'],['Past the town houses, along lit paths, with nowhere to hurry to.','بجوار التاون هاوس وعلى ممرات مضيئة، بلا استعجال.'],36,'town'],
 swing:['swing',['Lights on at home.','أنوار البيت مضاءة.'],['One last swing, then upstairs.','أرجوحة أخيرة ثم إلى البيت.'],56],
-gardendusk:['gardendusk',['The gardens after sunset.','الحدائق بعد الغروب.'],['Low-rise buildings, warm windows and a path that winds between them.','مبانٍ منخفضة ونوافذ مضيئة وممر يتعرج بينها.'],24],
+gardendusk:['aerial',['The gardens after sunset.','الحدائق بعد الغروب.'],['Low-rise buildings, warm windows and a path that winds between them.','مبانٍ منخفضة ونوافذ مضيئة وممر يتعرج بينها.'],62,'town'],
 bench:['bench',['Ten minutes, just for you.','عشر دقائق لكِ وحدك.'],['Your music, a bench, and the sky turning blue.','موسيقاك ومقعد وسماء تزداد زرقة.'],32],
 v_gate:['v_gate',['Through the gate.','عبر البوابة.'],['Three gates lead into ONE33. Then a short walk to your door.','ثلاث بوابات تؤدي إلى ONE33، ثم خطوات قليلة إلى بابك.'],50],
 v_pool:['v_pool',['Water, lawns and paths.','مياه ومسطحات خضراء وممرات.'],['Seen from a terrace, then from above. The community is built around open space.','من التراس ثم من الأعلى. المجتمع مبني حول المساحات المفتوحة.'],50],
 v_villa:['v_villa',['If you want more space.','إذا أردت مساحة أكبر.'],['Double-height living and a courtyard, as designed for the larger homes at ONE33.','معيشة بارتفاع مزدوج وفناء، كما صُممت للمنازل الأكبر في ONE33.'],50,'villa'],
 v_fit:['v_fit',['A workout outdoors.','تمرين في الهواء الطلق.'],['Open-air fitness spots along the paths.','أماكن تمرين مفتوحة على طول الممرات.'],50],
 v_dusk:['v_dusk',['Your terrace, at dusk.','تراسك وقت الغروب.'],['Lit paths, quiet lawns and low rooftops in the blue hour.','ممرات مضاءة ومسطحات هادئة ومبانٍ منخفضة في الساعة الزرقاء.'],50],
+run:['run',['A morning run.','جري الصباح.'],['Green paths wind through the community. A 1.2 km promenade and a 4 km bike network.','ممرات خضراء تلتف عبر المجتمع. ممشى ١٫٢ كم وشبكة دراجات ٤ كم.'],38],
+kidsrun:['kidsrun',['The kids race ahead.','الأطفال يسبقونك.'],['Light-filled rooms, wide glass and a garden outside. The larger homes at ONE33 are designed with double-height living.','غرف مليئة بالضوء وزجاج واسع وحديقة بالخارج. المنازل الأكبر في ONE33 مصممة بمعيشة بارتفاع مزدوج.'],50,'villa'],
 entrance:['entrance',['Your car stays underground.','سيارتك تبقى تحت الأرض.'],['Take the lift up from the parking. Each building has a double entrance.','اصعد بالمصعد من الجراج. ولكل مبنى مدخلان.'],50]};
 const STORY={
-her:{arrive:['friends','v_gate','gardendusk','entrance'],out:['herdoor','play','v_pool','bike','v_villa','jump'],eve:['street','v_dusk','swing','bench','villas'],end:'bench',endX:32},
-his:{arrive:['hiscar','v_gate','hishome','entrance'],out:['stroller','play','v_pool','bike','v_fit','v_villa','jump'],eve:['street','v_dusk','swing','gardendusk','villas'],end:'swing',endX:56}};
+her:{arrive:['friends','v_gate','gardendusk','entrance'],out:['herdoor','run','play','v_pool','bike','v_villa','jump'],eve:['street','v_dusk','swing','bench','villas'],end:'bench',endX:32},
+his:{arrive:['hiscar','v_gate','hishome','kidsrun','entrance'],out:['stroller','play','v_pool','bike','v_fit','v_villa','jump'],eve:['street','v_dusk','swing','gardendusk','villas'],end:'swing',endX:56}};
 const SHOWN={town:['Lifestyle image showing a town house, not apartment C-X2.','صورة توضح تاون هاوس وليست الشقة C-X2.'],villa:['Lifestyle image showing a villa, not apartment C-X2.','صورة توضح فيلا وليست الشقة C-X2.']};
 let lead=location.hash==='#his'?'his':'her',CH=[];
 function story(who){lead=who;const s=STORY[who],b=a=>a.map(k=>BEAT[k]);
@@ -345,7 +347,7 @@ CH=BASE.slice();CH[0]={...CH[0],photos:b(s.arrive)};CH[7]={...CH[7],photos:b(s.o
 CH.splice(8,0,{id:'eve',when:['5:45 pm','٥:٤٥ مساءً'],photos:b(s.eve),next:['One last look','نظرة أخيرة']});
 CH[9]={...CH[9],photo:s.end,fx:s.endX}}
 const NAMES={meadow:['Meadow','مرج'],sky:['Sky','سماء'],blossom:['Blossom','زهر'],sunny:['Sunshine','شمس'],sand:['Warm sand','رملي'],olive:['Olive grove','زيتوني'],dusk:['Blue hour','أزرق الغسق'],clay:['Terracotta','طيني']};
-function photo(name,alt,fx=50){const vd=$('#vid'),isV=!!name&&name.startsWith('v_');if(isV){vd.style.objectPosition=fx+'% 50%';vd.classList.add('life');if(vd.dataset.n!==name){vd.dataset.n=name;vd.src=name+'.mp4'}vd.style.opacity=1;const pl=vd.play();if(pl)pl.catch(()=>{})}else{vd.style.opacity=0;vd.pause()}$('#sky').style.background=name?'#11140e':target.sky;const p=$('#photo');if(name){p.style.objectPosition=fx+'% 50%';p.classList.toggle('life',name in BEAT&&!['play','bike','entrance'].includes(name))}if(!name){p.style.opacity=0;p.style.pointerEvents='none';return}
+function photo(name,alt,fx=50){const vd=$('#vid'),isV=!!name&&name.startsWith('v_');if(isV){vd.style.objectPosition=fx+'% 50%';vd.classList.add('life');if(vd.dataset.n!==name){vd.dataset.n=name;vd.src=name+'.mp4'}vd.style.opacity=1;const pl=vd.play();if(pl)pl.catch(()=>{})}else{vd.style.opacity=0;vd.pause()}$('#sky').style.background=name?'#11140e':target.sky;const p=$('#photo');if(name){p.style.objectPosition=fx+'% 50%';p.classList.toggle('life',(name in BEAT||['terrfriends','aerial','aerialg','run','swim','kidsrun'].includes(name))&&!['play','bike','entrance'].includes(name))}if(!name){p.style.opacity=0;p.style.pointerEvents='none';return}
 if(p.dataset.n!==name){p.dataset.n=name;p.classList.remove('move');p.src=name+'.webp';void p.offsetWidth;p.classList.add('move')}p.alt=alt||'';p.style.opacity=1;p.style.pointerEvents='auto'}
 function go(i){step=i;hide=false;beat=0;styled=false;walk=false;const c=CH[i];
 if(c.spot&&R){setTime(c.time);goSpot(c.spot,c.look,c.y)}render();$('#card').scrollTop=0}
